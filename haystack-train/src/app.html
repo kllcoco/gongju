@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大海捞针训练集</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 安静专注的考场，红笔批改
+   IDEA: 一张会自己收卷的试卷——点「读完了」原文就被收走
+   PICTURE: 试卷纸本身；结果页是红笔打的大分数
+   COLOUR and TYPE: 白纸黑字，红笔 #c8321f 只用于批改，蓝色只用于主要按钮；正文宋体，界面黑体
+   LAYOUT: 单栏纸张，最宽 760px，顶部一行统计 */
+:root{color-scheme:light dark;
+--bg:light-dark(#eef0f2,#0f1113);--paper:light-dark(#ffffff,#1a1d21);--ink:light-dark(#15191e,#e7e9ec);
+--mute:light-dark(#5d6670,#9aa3ad);--line:light-dark(#dde1e5,#2c3137);--red:light-dark(#c8321f,#ff7a66);
+--blue:light-dark(#1f4fbf,#7fa4ff);--ok:light-dark(#1d7a46,#5fd38f);--soft:light-dark(#f5f6f8,#22262b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+#app{max-width:760px;margin:0 auto;padding:16px max(3vw,12px) 80px}
+.paper{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:clamp(18px,4vw,36px);margin-bottom:16px}
+h1{font-size:clamp(26px,6vw,36px);line-height:1.1;margin:4px 0 6px;text-wrap:balance}
+h2{font-size:20px;margin:0 0 10px}
+.sub{color:var(--mute);font-size:14px;margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 4px}
+.stat{background:var(--soft);border-radius:8px;padding:10px 12px}
+.stat b{display:block;font-size:22px;line-height:1.2;white-space:nowrap}
+.stat span{font-size:13px;color:var(--mute)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+button,.btn{font:inherit;font-size:16px;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+button.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+:root[data-theme=dark] button.pri{color:#0f1113}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) button.pri{color:#0f1113}}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button:disabled{opacity:.45}
+.lvl{font-size:15px;color:var(--mute);margin:22px 4px 8px;font-weight:500}
+.list{background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.item{display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid var(--line);cursor:pointer;min-height:52px}
+.item:first-child{border-top:0}
+.item:hover{background:var(--soft)}
+.no{width:34px;flex:none;color:var(--mute);font-variant-numeric:tabular-nums;font-size:14px}
+.ttl{flex:1}
+.badge{font-size:13px;color:var(--mute);white-space:nowrap}
+.badge.full{color:var(--ok);font-weight:700}
+.badge.part{color:var(--red)}
+.del{min-height:36px;padding:2px 10px;font-size:14px;color:var(--mute)}
+.passage{font-family:"Noto Serif SC","Songti SC",serif;font-size:18px;line-height:1.95}
+.passage p{margin:0 0 .9em;text-indent:2em}
+.meta{display:flex;justify-content:space-between;gap:10px;color:var(--mute);font-size:14px;margin-bottom:12px;flex-wrap:wrap}
+.timer{font-variant-numeric:tabular-nums;white-space:nowrap}
+.q{padding:16px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.qt{font-weight:500;margin-bottom:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;min-height:44px}
+.opt input{width:18px;height:18px;margin-top:4px;flex:none;accent-color:var(--blue)}
+.opt:has(input:checked){border-color:var(--blue);background:var(--soft)}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;border:1px solid currentColor;margin-right:6px;vertical-align:2px}
+.tag.n{color:var(--blue)}.tag.t{color:var(--red)}
+.score{font-family:"Noto Serif SC",serif;font-size:clamp(56px,16vw,88px);line-height:1;color:var(--red);font-weight:600;transform:rotate(-6deg);display:inline-block;margin:4px 0 6px}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:8px}
+.cmp div{border-radius:8px;padding:8px 10px;font-size:15px}
+.cmp .mine{background:light-dark(#fdecea,#3a1f1b)}.cmp .right{background:light-dark(#e7f5ec,#173324)}
+.cmp small{display:block;color:var(--mute);font-size:13px}
+.ev{font-size:14px;color:var(--mute);margin-top:8px;padding-left:10px;border-left:3px solid var(--line)}
+.mark{font-weight:700;margin-left:6px}.mark.ok{color:var(--ok)}.mark.no{color:var(--red)}
+.msg{color:var(--red);font-size:14px;min-height:1.4em;margin-top:8px}
+.calc{display:flex;align-items:center;gap:10px;margin:10px 0;font-size:20px;font-variant-numeric:tabular-nums}
+.calc input{font:inherit;width:110px;min-height:44px;padding:4px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+pre{background:var(--soft);border-radius:8px;padding:12px;overflow-x:auto;font-size:14px;line-height:1.55;white-space:pre}
+.rule{font-size:15px}.rule li{margin:4px 0}
+.empty{color:var(--mute);padding:18px 14px}
+@media(max-width:600px){.stats{gap:6px}.stat b{font-size:19px}.cmp{grid-template-columns:minmax(0,1fr)}.passage{font-size:17px}}
+@media(prefers-reduced-motion:no-preference){.score{animation:stamp .35s ease-out}@keyframes stamp{from{transform:rotate(-6deg) scale(1.6);opacity:0}}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<input type="file" id="file" accept=".md,.markdown,.txt,text/markdown,text/plain" multiple hidden>
+<script>
+{
+const BUILTIN = __DATA__;
+const LV = {1:'初级',2:'中级',3:'高级'};
+const KN = {n:'捞针',t:'追踪'};
+const TEMPLATE = `# 文章标题
+难度：2
+
+这里写正文。可以写很多段，
+空一行就是新的一段。
+
+## 题目
+
+### [捞针] 第一道题的问题？
+- [x] 正确答案
+- [ ] 干扰项一
+- [ ] 干扰项二
+- [ ] 干扰项三
+依据：原文里能证明答案的那句话
+
+### [追踪] 第二道题的问题？
+- [ ] 干扰项
+- [x] 正确答案
+- [ ] 干扰项
+- [ ] 干扰项
+依据：怎么算出来的`;
+const store = {
+  get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+let custom = store.get('ht_custom',[]);
+let rec = store.get('ht_rec',{});
+let wrong = store.get('ht_wrong',[]);
+let stat = store.get('ht_stat',{n:[0,0],t:[0,0]});
+const save = ()=>{store.set('ht_custom',custom);store.set('ht_rec',rec);store.set('ht_wrong',wrong);store.set('ht_stat',stat)};
+const all = ()=>BUILTIN.concat(custom);
+const byId = id=>all().find(p=>String(p.id)===String(id));
+const esc = s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const paras = t=>String(t).split(/\n+/).map(s=>s.trim()).filter(Boolean).map(s=>`<p>${esc(s)}</p>`).join('');
+const app = document.getElementById('app');
+const fileIn = document.getElementById('file');
+let view = 'home', cur = null, tick = null, importMsg = '';
+const shuffle = a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pct = ([c,t])=>t?Math.round(c/t*100)+'%':'—';
+const label = p=>typeof p.id==='number'?String(p.id):'自'+(custom.indexOf(p)+1);
+function stop(){if(tick){clearInterval(tick);tick=null}}
+function go(v){stop();view=v;window.scrollTo(0,0)}
+
+function home(){
+  go('home');
+  const ps = all(), done = ps.filter(p=>rec[p.id]).length;
+  const groups = [1,2,3].map(lv=>{
+    const list = ps.filter(p=>p.lv===lv);
+    if(!list.length) return '';
+    return `<div class="lvl">${LV[lv]} · ${list.length} 篇</div><div class="list">${list.map(p=>{
+      const r = rec[p.id], n = p.qs.length;
+      const b = !r?'<span class="badge">未做</span>':`<span class="badge ${r.best===n?'full':'part'}">最好 ${r.best}/${n} · 做过 ${r.tries} 次</span>`;
+      const d = typeof p.id==='number'?'':`<button class="del" data-del="${esc(p.id)}" aria-label="删除">删除</button>`;
+      return `<div class="item" data-open="${esc(p.id)}"><span class="no">${esc(label(p))}</span><span class="ttl">${esc(p.title)}</span>${b}${d}</div>`}).join('')}</div>`}).join('');
+  app.innerHTML = `<div class="paper"><h1>大海捞针训练集</h1>
+    <p class="sub">读一遍 → 点「读完了」原文收走 → 答 4 道题。捞针题考细节，追踪题考一直在变的数量和归属。</p>
+    <div class="stats"><div class="stat"><b>${done}/${ps.length}</b><span>已做篇数</span></div>
+    <div class="stat"><b>${pct(stat.n)}</b><span>捞针正确率</span></div>
+    <div class="stat"><b>${pct(stat.t)}</b><span>追踪正确率</span></div></div>
+    <div class="row"><button class="pri" id="rand">随机来一篇</button><button id="wb">错题本（${wrong.length}）</button><button id="imp">导入 md 文章</button><button id="fmt">md 格式说明</button></div>
+    ${importMsg?`<div class="msg" style="color:var(--ink)">${importMsg}</div>`:''}</div>${groups}`;
+  importMsg='';
+  app.querySelectorAll('[data-open]').forEach(el=>el.onclick=e=>{if(e.target.closest('[data-del]'))return;read(el.dataset.open)});
+  app.querySelectorAll('[data-del]').forEach(el=>el.onclick=()=>delAsk(el.dataset.del));
+  document.getElementById('rand').onclick=()=>{const todo=ps.filter(p=>!rec[p.id]);const pool=todo.length?todo:ps;read(pool[Math.floor(Math.random()*pool.length)].id)};
+  document.getElementById('wb').onclick=wrongBook;
+  document.getElementById('imp').onclick=()=>fileIn.click();
+  document.getElementById('fmt').onclick=fmt;
+}
+
+function delAsk(id){
+  const p = byId(id); if(!p) return;
+  go('del');
+  app.innerHTML = `<div class="paper"><h2>删除「${esc(p.title)}」？</h2><p class="sub">这篇是你导入的，删除后它的做题记录也会一起清掉。</p>
+  <div class="row"><button id="yes" class="pri">确定删除</button><button id="no">不删了</button></div></div>`;
+  document.getElementById('yes').onclick=()=>{custom=custom.filter(x=>String(x.id)!==String(id));delete rec[id];wrong=wrong.filter(w=>String(w.pid)!==String(id));save();home()};
+  document.getElementById('no').onclick=home;
+}
+
+function read(id){
+  const p = byId(id); if(!p) return home();
+  go('read');
+  cur = {p, t0:Date.now()};
+  app.innerHTML = `<div class="paper"><div class="meta"><span>第 ${esc(label(p))} 篇 · ${LV[p.lv]}</span><span class="timer" id="tm">已读 0 秒</span></div>
+  <h2>${esc(p.title)}</h2><div class="passage">${paras(p.text)}</div>
+  <p class="sub">点下面的按钮以后，原文会被收走，不能再看。</p>
+  <div class="row"><button class="pri" id="done">读完了</button><button id="back">回目录</button></div></div>`;
+  tick = setInterval(()=>{const el=document.getElementById('tm');if(el)el.textContent='已读 '+Math.round((Date.now()-cur.t0)/1000)+' 秒'},1000);
+  document.getElementById('done').onclick=()=>{cur.readMs=Date.now()-cur.t0;p.lv>=3?distract():quiz()};
+  document.getElementById('back').onclick=home;
+}
+
+function distract(){
+  go('distract');
+  const items = [0,1,2].map(()=>{const a=12+Math.floor(Math.random()*80),b=12+Math.floor(Math.random()*80);return {a,b}});
+  app.innerHTML = `<div class="paper"><h2>先算 3 道题</h2><p class="sub">高级篇的干扰任务：先把脑子里的「缓存」搅一搅，再答题。算完才能继续。</p>
+  ${items.map((x,i)=>`<label class="calc"><span>${x.a} + ${x.b} =</span><input inputmode="numeric" id="c${i}" autocomplete="off"></label>`).join('')}
+  <div class="msg" id="m"></div><div class="row"><button class="pri" id="go">继续答题</button></div></div>`;
+  document.getElementById('go').onclick=()=>{
+    const v = items.map((x,i)=>document.getElementById('c'+i).value.trim());
+    if(v.some(s=>s==='')){document.getElementById('m').textContent='3 道都要填。';return}
+    cur.calcOk = items.filter((x,i)=>Number(v[i])===x.a+x.b).length;
+    quiz();
+  };
+}
+
+function quiz(){
+  go('quiz');
+  const p = cur.p;
+  cur.order = p.qs.map(q=>shuffle(q.o.map((_,i)=>i)));
+  app.innerHTML = `<div class="paper"><div class="meta"><span>「${esc(p.title)}」· ${p.qs.length} 道题</span><span>${cur.calcOk!=null?'干扰题算对 '+cur.calcOk+'/3':''}</span></div>
+  ${p.qs.map((q,i)=>`<div class="q"><div class="qt">${i+1}. ${esc(q.q)}</div>${cur.order[i].map(oi=>`<label class="opt"><input type="radio" name="q${i}" value="${oi}"><span>${esc(q.o[oi])}</span></label>`).join('')}</div>`).join('')}
+  <p class="sub">交卷前在脑子里再过一遍每道题。</p><div class="msg" id="m"></div>
+  <div class="row"><button class="pri" id="sub">交卷</button></div></div>`;
+  document.getElementById('sub').onclick=()=>{
+    const ans = p.qs.map((q,i)=>{const c=app.querySelector(`input[name=q${i}]:checked`);return c?Number(c.value):-1});
+    const miss = ans.map((a,i)=>a<0?i+1:0).filter(Boolean);
+    if(miss.length){document.getElementById('m').textContent='还有第 '+miss.join('、')+' 题没选。';return}
+    grade(ans);
+  };
+}
+
+function grade(ans){
+  const p = cur.p, n = p.qs.length;
+  let right = 0;
+  p.qs.forEach((q,i)=>{const ok=ans[i]===q.a;if(ok)right++;const k=q.k==='t'?'t':'n';stat[k][1]++;if(ok)stat[k][0]++;
+    wrong = wrong.filter(w=>!(String(w.pid)===String(p.id)&&w.qi===i));
+    if(!ok) wrong.unshift({pid:p.id,qi:i,ans:ans[i],ts:Date.now()});});
+  const r = rec[p.id]||{tries:0,best:0};
+  rec[p.id] = {tries:r.tries+1,best:Math.max(r.best,right),last:right,readMs:cur.readMs,ts:Date.now()};
+  save();
+  go('result');
+  app.innerHTML = `<div class="paper"><div class="meta"><span>「${esc(p.title)}」</span><span>读了 ${Math.round(cur.readMs/1000)} 秒</span></div>
+  <div class="score">${right}/${n}</div><p class="sub">${right===n?'全对，这篇的细节都存进去了。':'错的题下面红色是你的答案，绿色是正确答案。'}</p>
+  ${p.qs.map((q,i)=>card(q,i,ans[i])).join('')}
+  <div class="row"><button class="pri" id="next">下一篇</button><button id="src">看原文</button><button id="home">回目录</button></div></div>`;
+  document.getElementById('next').onclick=()=>{const ps=all(),todo=ps.filter(x=>!rec[x.id]);const pool=todo.length?todo:ps.filter(x=>x!==p);read(pool[Math.floor(Math.random()*pool.length)].id)};
+  document.getElementById('src').onclick=()=>source(p);
+  document.getElementById('home').onclick=home;
+}
+
+function card(q,i,a){
+  const ok = a===q.a, k = q.k==='t'?'t':'n';
+  return `<div class="q"><div class="qt"><span class="tag ${k}">${KN[k]}</span>${i+1}. ${esc(q.q)}<span class="mark ${ok?'ok':'no'}">${ok?'✓ 对':'✗ 错'}</span></div>
+  ${ok?`<div class="cmp"><div class="right"><small>你的答案</small>${esc(q.o[q.a])}</div></div>`:
+  `<div class="cmp"><div class="mine"><small>你的答案</small>${a>=0?esc(q.o[a]):'没选'}</div><div class="right"><small>正确答案</small>${esc(q.o[q.a])}</div></div>`}
+  ${q.ev?`<div class="ev">依据：${esc(q.ev)}</div>`:''}</div>`;
+}
+
+function source(p){
+  go('source');
+  app.innerHTML = `<div class="paper"><h2>${esc(p.title)} · 原文</h2><div class="passage">${paras(p.text)}</div>
+  <p class="sub">对照着看看，刚才漏掉的细节在哪一句。</p><div class="row"><button class="pri" id="redo">隔几篇再重做</button><button id="home">回目录</button></div></div>`;
+  document.getElementById('redo').onclick=home;
+  document.getElementById('home').onclick=home;
+}
+
+function wrongBook(){
+  go('wrong');
+  const items = wrong.map(w=>({w,p:byId(w.pid)})).filter(x=>x.p&&x.p.qs[x.w.qi]);
+  app.innerHTML = `<div class="paper"><h2>错题本 · ${items.length} 道</h2><p class="sub">一道题重做这篇时答对了，就会自动从这里消失。</p>
+  ${items.length?items.map(({w,p})=>`<div class="q"><div class="sub">「${esc(p.title)}」</div>${card(p.qs[w.qi],w.qi,w.ans)}
+  <div class="row"><button data-redo="${esc(p.id)}">重做这篇</button></div></div>`).join(''):'<div class="empty">还没有错题。</div>'}
+  <div class="row"><button class="pri" id="home">回目录</button></div></div>`;
+  app.querySelectorAll('[data-redo]').forEach(el=>el.onclick=()=>read(el.dataset.redo));
+  document.getElementById('home').onclick=home;
+}
+
+function fmt(){
+  go('fmt');
+  app.innerHTML = `<div class="paper"><h2>怎么写 md 文章</h2>
+  <ol class="rule"><li>每篇文章用 <b># 标题</b> 开头。一个 md 文件里可以放很多篇，每篇都用 # 开头。</li>
+  <li>标题下面可以写 <b>难度：1</b>、<b>2</b> 或 <b>3</b>（初级、中级、高级）。不写就算中级。难度 3 答题前会先做 3 道干扰计算。</li>
+  <li>接着写正文，写多少段都行。</li>
+  <li>正文写完，单独一行写 <b>## 题目</b>。</li>
+  <li>每道题用 <b>### [捞针]</b> 或 <b>### [追踪]</b> 开头，后面接问题。</li>
+  <li>选项一行一个：正确答案写 <b>- [x]</b>，干扰项写 <b>- [ ]</b>。选项顺序随便写，做题时会自动打乱。</li>
+  <li><b>依据：</b>这一行可以不写，写了交卷后会显示出来。</li></ol>
+  <pre id="tpl">${esc(TEMPLATE)}</pre>
+  <div class="msg" id="m" style="color:var(--ink)"></div>
+  <div class="row"><button class="pri" id="cp">复制模板</button><button id="home">回目录</button></div></div>`;
+  document.getElementById('cp').onclick=async()=>{const m=document.getElementById('m');try{await navigator.clipboard.writeText(TEMPLATE);m.textContent='已复制。'}catch(e){m.textContent='复制不了，请长按上面的模板手动选中复制。'}};
+  document.getElementById('home').onclick=home;
+}
+
+function parseMd(src,fname){
+  const out=[],errs=[],blocks=[];let b=null;
+  for(const l of String(src).replace(/^﻿/,'').replace(/\r/g,'').split('\n')){
+    if(/^#[ \t]+/.test(l)){b={title:l.replace(/^#[ \t]+/,'').trim(),lines:[]};blocks.push(b)}else if(b)b.lines.push(l)}
+  if(!blocks.length) errs.push(fname+'：没找到用「# 」开头的标题');
+  blocks.forEach(bk=>{
+    let lv=2,mode='text',q=null;const text=[],qs=[];
+    for(const raw of bk.lines){
+      const l=raw.trim();let m;
+      if(mode==='text'&&(m=l.match(/^难度\s*[:：]\s*([123])/))){lv=Number(m[1]);continue}
+      if(/^##[ \t]*题目/.test(l)){mode='q';continue}
+      if(mode==='text'){text.push(raw);continue}
+      if((m=l.match(/^###[ \t]*(?:[\[【](捞针|追踪)[\]】])?[ \t]*(.+)$/))){q={k:m[1]==='追踪'?'t':'n',q:m[2].trim(),o:[],a:-1,ev:''};qs.push(q);continue}
+      if(!q) continue;
+      if((m=l.match(/^[-*+][ \t]*\[([ xX])\][ \t]*(.+)$/))){if(m[1]!==' ')q.a=q.o.length;q.o.push(m[2].trim());continue}
+      if((m=l.match(/^依据\s*[:：]\s*(.+)$/))){q.ev=m[1].trim()}
+    }
+    const body=text.join('\n').trim(),name=`${fname}「${bk.title}」`;
+    if(!body){errs.push(name+'：没有正文');return}
+    if(!qs.length){errs.push(name+'：没有题目（缺少「## 题目」这一行，或题目没用「### 」开头）');return}
+    for(let i=0;i<qs.length;i++){
+      if(qs[i].o.length<2){errs.push(`${name} 第 ${i+1} 题：选项少于 2 个`);return}
+      if(qs[i].a<0){errs.push(`${name} 第 ${i+1} 题：没有用 - [x] 标出正确答案`);return}
+    }
+    out.push({title:bk.title,lv,text:body,qs});
+  });
+  return {out,errs};
+}
+
+function importText(name,text){
+  const {out,errs}=parseMd(text,name);let added=0,dup=0;
+  out.forEach((p,i)=>{if(all().some(x=>x.title===p.title&&x.text===p.text)){dup++;return}
+    custom.push(Object.assign({id:'c'+Date.now().toString(36)+i+Math.random().toString(36).slice(2,6)},p));added++});
+  save();
+  importMsg=`导入 ${added} 篇${dup?`，跳过 ${dup} 篇重复的`:''}。`+(errs.length?'<br>没导进来的：<br>'+errs.map(esc).join('<br>'):'');
+  home();
+}
+window.importText=importText;
+
+fileIn.onchange=async()=>{
+  const files=[...fileIn.files];fileIn.value='';
+  let msgs=[],added=0;
+  for(const f of files){const t=await f.text();const {out,errs}=parseMd(t,f.name);
+    out.forEach((p,i)=>{if(all().some(x=>x.title===p.title&&x.text===p.text))return;custom.push(Object.assign({id:'c'+Date.now().toString(36)+i+Math.random().toString(36).slice(2,6)},p));added++});
+    msgs=msgs.concat(errs)}
+  save();
+  importMsg=`导入 ${added} 篇。`+(msgs.length?'<br>没导进来的：<br>'+msgs.map(esc).join('<br>'):'');
+  home();
+};
+
+window.appBack=()=>{if(view==='home')return false;if(view==='quiz'||view==='distract')return true;home();return true};
+home();
+}
+</script>
+</body>
+</html>
