@@ -35,6 +35,11 @@ button.pri{background:var(--blue);border-color:var(--blue);color:#fff}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) button.pri{color:#0f1113}}
 button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 button:disabled{opacity:.45}
+
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 2px;margin-top:18px;scroll-snap-type:x proximity}
+.tab{flex:none;min-width:58px;padding:6px 10px;display:flex;flex-direction:column;align-items:center;line-height:1.2;scroll-snap-align:start}
+.tab small{font-size:12px;color:var(--mute)}
+.tab.on{border-color:var(--blue);background:var(--blue);color:#fff}.tab.on small{color:#fff}
 .lvl{font-size:15px;color:var(--mute);margin:22px 4px 8px;font-weight:500}
 .list{background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .item{display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid var(--line);cursor:pointer;min-height:52px}
@@ -81,10 +86,11 @@ pre{background:var(--soft);border-radius:8px;padding:12px;overflow-x:auto;font-s
 <script>
 {
 const BUILTIN = __DATA__;
-const LV = {1:'初级',2:'中级',3:'高级'};
-const KN = {n:'捞针',t:'追踪'};
+const LVN = l=>'第 '+l+' 级';
+const KN = {n:'捞针',t:'追踪',x:'排除'};
+const UNLOCK_N = 10, UNLOCK_ACC = 0.8;
 const TEMPLATE = `# 文章标题
-难度：2
+难度：3
 
 这里写正文。可以写很多段，
 空一行就是新的一段。
@@ -120,34 +126,52 @@ const paras = t=>String(t).split(/\n+/).map(s=>s.trim()).filter(Boolean).map(s=>
 const app = document.getElementById('app');
 const fileIn = document.getElementById('file');
 let view = 'home', cur = null, tick = null, importMsg = '';
+let tab = store.get('ht_tab',1);
 const shuffle = a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const pct = ([c,t])=>t?Math.round(c/t*100)+'%':'—';
-const label = p=>typeof p.id==='number'?String(p.id):'自'+(custom.indexOf(p)+1);
+const label = p=>{const i=custom.indexOf(p);if(i>=0)return '自'+(i+1);const same=BUILTIN.filter(x=>x.lv===p.lv);return String(same.indexOf(p)+1)};
+function lvInfo(l){
+  const ps = BUILTIN.filter(p=>p.lv===l), done = ps.filter(p=>rec[p.id]);
+  let c=0,t=0; done.forEach(p=>{c+=rec[p.id].last;t+=p.qs.length});
+  return {total:ps.length,done:done.length,acc:t?c/t:0};
+}
+const maxLv = ()=>Math.max(1,...BUILTIN.map(p=>p.lv));
+function unlocked(l){ if(l<=1) return true; const i=lvInfo(l-1); return i.done>=UNLOCK_N && i.acc>=UNLOCK_ACC; }
+function pool(l){ const ps = l==='c'?custom:BUILTIN.filter(p=>p.lv===l); const todo=ps.filter(p=>!rec[p.id]); return todo.length?todo:ps; }
 function stop(){if(tick){clearInterval(tick);tick=null}}
 function go(v){stop();view=v;window.scrollTo(0,0)}
 
 function home(){
   go('home');
-  const ps = all(), done = ps.filter(p=>rec[p.id]).length;
-  const groups = [1,2,3].map(lv=>{
-    const list = ps.filter(p=>p.lv===lv);
-    if(!list.length) return '';
-    return `<div class="lvl">${LV[lv]} · ${list.length} 篇</div><div class="list">${list.map(p=>{
+  const ps = all(), done = ps.filter(p=>rec[p.id]).length, top = maxLv();
+  if(tab!=='c' && !unlocked(tab)) tab=1;
+  const tabs = Array.from({length:top},(_,i)=>i+1).map(l=>{
+    const u=unlocked(l), inf=lvInfo(l);
+    return `<button class="tab${tab===l?' on':''}" data-tab="${l}" ${u?'':'disabled'}>${l}${u?'':' 🔒'}<small>${inf.done}/${inf.total}</small></button>`}).join('')
+    + (custom.length?`<button class="tab${tab==='c'?' on':''}" data-tab="c">导入<small>${custom.length}</small></button>`:'');
+  const list = tab==='c'?custom:BUILTIN.filter(p=>p.lv===tab);
+  const inf = tab==='c'?null:lvInfo(tab);
+  const nextLock = tab!=='c' && tab<top && !unlocked(tab+1);
+  const head = tab==='c'?`<div class="lvl">你导入的文章 · ${list.length} 篇（不参与闯关）</div>`:
+    `<div class="lvl">${LVN(tab)} · 已做 ${inf.done}/${inf.total} · 本级正确率 ${inf.done?Math.round(inf.acc*100)+'%':'—'}${nextLock?` · 解锁第 ${tab+1} 级：做满 ${UNLOCK_N} 篇且正确率 ≥ ${UNLOCK_ACC*100}%`:''}</div>`;
+  const rows = list.map(p=>{
       const r = rec[p.id], n = p.qs.length;
-      const b = !r?'<span class="badge">未做</span>':`<span class="badge ${r.best===n?'full':'part'}">最好 ${r.best}/${n} · 做过 ${r.tries} 次</span>`;
-      const d = typeof p.id==='number'?'':`<button class="del" data-del="${esc(p.id)}" aria-label="删除">删除</button>`;
-      return `<div class="item" data-open="${esc(p.id)}"><span class="no">${esc(label(p))}</span><span class="ttl">${esc(p.title)}</span>${b}${d}</div>`}).join('')}</div>`}).join('');
+      const b = !r?'<span class="badge">未做</span>':`<span class="badge ${r.best===n?'full':'part'}">最好 ${r.best}/${n} · ${r.tries} 次</span>`;
+      const d = tab==='c'?`<button class="del" data-del="${esc(p.id)}" aria-label="删除">删除</button>`:'';
+      return `<div class="item" data-open="${esc(p.id)}"><span class="no">${esc(label(p))}</span><span class="ttl">${esc(p.title)}</span>${b}${d}</div>`}).join('');
   app.innerHTML = `<div class="paper"><h1>大海捞针训练集</h1>
-    <p class="sub">读一遍 → 点「读完了」原文收走 → 答 4 道题。捞针题考细节，追踪题考一直在变的数量和归属。</p>
+    <p class="sub">读一遍 → 点「读完了」原文收走 → 凭记忆答题。一共 ${top} 级，越往上文章越长、题越多、干扰越狠。</p>
     <div class="stats"><div class="stat"><b>${done}/${ps.length}</b><span>已做篇数</span></div>
     <div class="stat"><b>${pct(stat.n)}</b><span>捞针正确率</span></div>
     <div class="stat"><b>${pct(stat.t)}</b><span>追踪正确率</span></div></div>
-    <div class="row"><button class="pri" id="rand">随机来一篇</button><button id="wb">错题本（${wrong.length}）</button><button id="imp">导入 md 文章</button><button id="fmt">md 格式说明</button></div>
-    ${importMsg?`<div class="msg" style="color:var(--ink)">${importMsg}</div>`:''}</div>${groups}`;
+    <div class="row"><button class="pri" id="rand">做本级下一篇</button><button id="wb">错题本（${wrong.length}）</button><button id="imp">导入 md 文章</button><button id="fmt">md 格式说明</button></div>
+    ${importMsg?`<div class="msg" style="color:var(--ink)">${importMsg}</div>`:''}</div>
+    <div class="tabs">${tabs}</div>${head}<div class="list">${rows||'<div class="empty">这里还没有文章。</div>'}</div>`;
   importMsg='';
+  app.querySelectorAll('[data-tab]').forEach(el=>el.onclick=()=>{const v=el.dataset.tab;tab=v==='c'?'c':Number(v);store.set('ht_tab',tab);home()});
   app.querySelectorAll('[data-open]').forEach(el=>el.onclick=e=>{if(e.target.closest('[data-del]'))return;read(el.dataset.open)});
   app.querySelectorAll('[data-del]').forEach(el=>el.onclick=()=>delAsk(el.dataset.del));
-  document.getElementById('rand').onclick=()=>{const todo=ps.filter(p=>!rec[p.id]);const pool=todo.length?todo:ps;read(pool[Math.floor(Math.random()*pool.length)].id)};
+  document.getElementById('rand').onclick=()=>{const pl=pool(tab);if(pl.length)read(pl[Math.floor(Math.random()*pl.length)].id)};
   document.getElementById('wb').onclick=wrongBook;
   document.getElementById('imp').onclick=()=>fileIn.click();
   document.getElementById('fmt').onclick=fmt;
@@ -166,7 +190,7 @@ function read(id){
   const p = byId(id); if(!p) return home();
   go('read');
   cur = {p, t0:Date.now()};
-  app.innerHTML = `<div class="paper"><div class="meta"><span>第 ${esc(label(p))} 篇 · ${LV[p.lv]}</span><span class="timer" id="tm">已读 0 秒</span></div>
+  app.innerHTML = `<div class="paper"><div class="meta"><span>${LVN(p.lv)} · 第 ${esc(label(p))} 篇</span><span class="timer" id="tm">已读 0 秒</span></div>
   <h2>${esc(p.title)}</h2><div class="passage">${paras(p.text)}</div>
   <p class="sub">点下面的按钮以后，原文会被收走，不能再看。</p>
   <div class="row"><button class="pri" id="done">读完了</button><button id="back">回目录</button></div></div>`;
@@ -177,14 +201,16 @@ function read(id){
 
 function distract(){
   go('distract');
-  const items = [0,1,2].map(()=>{const a=12+Math.floor(Math.random()*80),b=12+Math.floor(Math.random()*80);return {a,b}});
-  app.innerHTML = `<div class="paper"><h2>先算 3 道题</h2><p class="sub">高级篇的干扰任务：先把脑子里的「缓存」搅一搅，再答题。算完才能继续。</p>
-  ${items.map((x,i)=>`<label class="calc"><span>${x.a} + ${x.b} =</span><input inputmode="numeric" id="c${i}" autocomplete="off"></label>`).join('')}
+  const lv = cur.p.lv, cnt = lv>=6?5:3, three = lv>=9;
+  const R = ()=>12+Math.floor(Math.random()*80);
+  const items = Array.from({length:cnt},()=>three?{a:R(),b:R(),c:R()}:{a:R(),b:R(),c:0});
+  app.innerHTML = `<div class="paper"><h2>先算 ${cnt} 道题</h2><p class="sub">干扰任务：先把脑子里刚存的东西搅一搅，再答题。算完才能继续。</p>
+  ${items.map((x,i)=>`<label class="calc"><span>${x.a} + ${x.b}${x.c?' + '+x.c:''} =</span><input inputmode="numeric" id="c${i}" autocomplete="off"></label>`).join('')}
   <div class="msg" id="m"></div><div class="row"><button class="pri" id="go">继续答题</button></div></div>`;
   document.getElementById('go').onclick=()=>{
     const v = items.map((x,i)=>document.getElementById('c'+i).value.trim());
-    if(v.some(s=>s==='')){document.getElementById('m').textContent='3 道都要填。';return}
-    cur.calcOk = items.filter((x,i)=>Number(v[i])===x.a+x.b).length;
+    if(v.some(s=>s==='')){document.getElementById('m').textContent='每道都要填。';return}
+    cur.calcOk = items.filter((x,i)=>Number(v[i])===x.a+x.b+x.c).length; cur.calcN = items.length;
     quiz();
   };
 }
@@ -193,7 +219,7 @@ function quiz(){
   go('quiz');
   const p = cur.p;
   cur.order = p.qs.map(q=>shuffle(q.o.map((_,i)=>i)));
-  app.innerHTML = `<div class="paper"><div class="meta"><span>「${esc(p.title)}」· ${p.qs.length} 道题</span><span>${cur.calcOk!=null?'干扰题算对 '+cur.calcOk+'/3':''}</span></div>
+  app.innerHTML = `<div class="paper"><div class="meta"><span>「${esc(p.title)}」· ${p.qs.length} 道题</span><span>${cur.calcOk!=null?'干扰题算对 '+cur.calcOk+'/'+cur.calcN:''}</span></div>
   ${p.qs.map((q,i)=>`<div class="q"><div class="qt">${i+1}. ${esc(q.q)}</div>${cur.order[i].map(oi=>`<label class="opt"><input type="radio" name="q${i}" value="${oi}"><span>${esc(q.o[oi])}</span></label>`).join('')}</div>`).join('')}
   <p class="sub">交卷前在脑子里再过一遍每道题。</p><div class="msg" id="m"></div>
   <div class="row"><button class="pri" id="sub">交卷</button></div></div>`;
@@ -211,22 +237,24 @@ function grade(ans){
   p.qs.forEach((q,i)=>{const ok=ans[i]===q.a;if(ok)right++;const k=q.k==='t'?'t':'n';stat[k][1]++;if(ok)stat[k][0]++;
     wrong = wrong.filter(w=>!(String(w.pid)===String(p.id)&&w.qi===i));
     if(!ok) wrong.unshift({pid:p.id,qi:i,ans:ans[i],ts:Date.now()});});
+  const gated = !custom.includes(p) && p.lv<maxLv(), before = gated?unlocked(p.lv+1):true;
   const r = rec[p.id]||{tries:0,best:0};
   rec[p.id] = {tries:r.tries+1,best:Math.max(r.best,right),last:right,readMs:cur.readMs,ts:Date.now()};
   save();
+  const newly = gated && !before && unlocked(p.lv+1);
   go('result');
   app.innerHTML = `<div class="paper"><div class="meta"><span>「${esc(p.title)}」</span><span>读了 ${Math.round(cur.readMs/1000)} 秒</span></div>
-  <div class="score">${right}/${n}</div><p class="sub">${right===n?'全对，这篇的细节都存进去了。':'错的题下面红色是你的答案，绿色是正确答案。'}</p>
+  <div class="score">${right}/${n}</div><p class="sub">${right===n?'全对，这篇的细节都存进去了。':'错的题下面红色是你的答案，绿色是正确答案。'}${newly?`<br><b style="color:var(--ok)">第 ${p.lv+1} 级解锁了！</b>`:''}</p>
   ${p.qs.map((q,i)=>card(q,i,ans[i])).join('')}
   <div class="row"><button class="pri" id="next">下一篇</button><button id="src">看原文</button><button id="home">回目录</button></div></div>`;
-  document.getElementById('next').onclick=()=>{const ps=all(),todo=ps.filter(x=>!rec[x.id]);const pool=todo.length?todo:ps.filter(x=>x!==p);read(pool[Math.floor(Math.random()*pool.length)].id)};
+  document.getElementById('next').onclick=()=>{const pl=pool(custom.includes(p)?'c':p.lv).filter(x=>x!==p);const use=pl.length?pl:[p];read(use[Math.floor(Math.random()*use.length)].id)};
   document.getElementById('src').onclick=()=>source(p);
   document.getElementById('home').onclick=home;
 }
 
 function card(q,i,a){
   const ok = a===q.a, k = q.k==='t'?'t':'n';
-  return `<div class="q"><div class="qt"><span class="tag ${k}">${KN[k]}</span>${i+1}. ${esc(q.q)}<span class="mark ${ok?'ok':'no'}">${ok?'✓ 对':'✗ 错'}</span></div>
+  return `<div class="q"><div class="qt"><span class="tag ${k}">${KN[q.k]||'捞针'}</span>${i+1}. ${esc(q.q)}<span class="mark ${ok?'ok':'no'}">${ok?'✓ 对':'✗ 错'}</span></div>
   ${ok?`<div class="cmp"><div class="right"><small>你的答案</small>${esc(q.o[q.a])}</div></div>`:
   `<div class="cmp"><div class="mine"><small>你的答案</small>${a>=0?esc(q.o[a]):'没选'}</div><div class="right"><small>正确答案</small>${esc(q.o[q.a])}</div></div>`}
   ${q.ev?`<div class="ev">依据：${esc(q.ev)}</div>`:''}</div>`;
@@ -255,10 +283,10 @@ function fmt(){
   go('fmt');
   app.innerHTML = `<div class="paper"><h2>怎么写 md 文章</h2>
   <ol class="rule"><li>每篇文章用 <b># 标题</b> 开头。一个 md 文件里可以放很多篇，每篇都用 # 开头。</li>
-  <li>标题下面可以写 <b>难度：1</b>、<b>2</b> 或 <b>3</b>（初级、中级、高级）。不写就算中级。难度 3 答题前会先做 3 道干扰计算。</li>
+  <li>标题下面可以写 <b>难度：1</b> 到 <b>难度：10</b>，不写就算 2。难度 3 以上答题前会先做干扰计算，6 以上 5 道，9 以上是三个数相加。导入的文章放在「导入」分页，不参与闯关。</li>
   <li>接着写正文，写多少段都行。</li>
   <li>正文写完，单独一行写 <b>## 题目</b>。</li>
-  <li>每道题用 <b>### [捞针]</b> 或 <b>### [追踪]</b> 开头，后面接问题。</li>
+  <li>每道题用 <b>### [捞针]</b>、<b>### [追踪]</b> 或 <b>### [排除]</b> 开头，后面接问题。排除题就是「下面哪一项文中没有提到？」这种。</li>
   <li>选项一行一个：正确答案写 <b>- [x]</b>，干扰项写 <b>- [ ]</b>。选项顺序随便写，做题时会自动打乱。</li>
   <li><b>依据：</b>这一行可以不写，写了交卷后会显示出来。</li></ol>
   <pre id="tpl">${esc(TEMPLATE)}</pre>
@@ -277,10 +305,10 @@ function parseMd(src,fname){
     let lv=2,mode='text',q=null;const text=[],qs=[];
     for(const raw of bk.lines){
       const l=raw.trim();let m;
-      if(mode==='text'&&(m=l.match(/^难度\s*[:：]\s*([123])/))){lv=Number(m[1]);continue}
+      if(mode==='text'&&(m=l.match(/^难度\s*[:：]\s*(10|[1-9])/))){lv=Number(m[1]);continue}
       if(/^##[ \t]*题目/.test(l)){mode='q';continue}
       if(mode==='text'){text.push(raw);continue}
-      if((m=l.match(/^###[ \t]*(?:[\[【](捞针|追踪)[\]】])?[ \t]*(.+)$/))){q={k:m[1]==='追踪'?'t':'n',q:m[2].trim(),o:[],a:-1,ev:''};qs.push(q);continue}
+      if((m=l.match(/^###[ \t]*(?:[\[【](捞针|追踪|排除)[\]】])?[ \t]*(.+)$/))){q={k:m[1]==='追踪'?'t':m[1]==='排除'?'x':'n',q:m[2].trim(),o:[],a:-1,ev:''};qs.push(q);continue}
       if(!q) continue;
       if((m=l.match(/^[-*+][ \t]*\[([ xX])\][ \t]*(.+)$/))){if(m[1]!==' ')q.a=q.o.length;q.o.push(m[2].trim());continue}
       if((m=l.match(/^依据\s*[:：]\s*(.+)$/))){q.ev=m[1].trim()}
