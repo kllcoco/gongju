@@ -1,0 +1,86 @@
+name: 工程英语 APK
+
+on:
+  push:
+    paths:
+      - 'english/**'
+      - '.github/workflows/english-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: english-apk
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 测试遗忘曲线算法
+        working-directory: english
+        run: node tools/test_fsrs.js
+
+      - name: 检查页面脚本能解析
+        working-directory: english/app/src/main/assets/www
+        run: |
+          for f in app.js fsrs.js data/*.js; do node -e "new Function(require('fs').readFileSync('$f','utf8'))" || exit 1; done
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: 打包
+        working-directory: english
+        run: |
+          set -o pipefail
+          gradle --no-daemon :app:assembleRelease 2>&1 | tee build.log
+
+      - name: 检查 APK
+        working-directory: english
+        run: |
+          APK=app/build/outputs/apk/release/app-release.apk
+          ls -la "$APK"
+          BT="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)"
+          "$BT/apksigner" verify --verbose --print-certs "$APK" | tee verify.log
+          "$BT/aapt2" dump badging "$APK" | head -20 | tee -a verify.log
+          unzip -l "$APK" | grep -c "assets/www/" | tee -a verify.log
+          cp "$APK" "$GITHUB_WORKSPACE/english.apk"
+          sha256sum "$GITHUB_WORKSPACE/english.apk" | tee -a verify.log
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: english-apk
+          path: english.apk
+
+      - name: 发布到 Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete english-latest --yes --cleanup-tag || true
+          gh release create english-latest english.apk \
+            --target "$GITHUB_SHA" \
+            --title "工程英语（最新版）" \
+            --notes "技术英语为主、日常英语为辅；FSRS 遗忘曲线复习 + 离线词典 + 语法课。安卓手机下载 english.apk 安装，新版直接覆盖安装，进度不丢。构建编号 $GITHUB_RUN_NUMBER。"
+
+      - name: 把构建结果记到 english-buildlog 分支
+        if: always()
+        run: |
+          mkdir -p /tmp/bl && cd /tmp/bl && git init -q -b english-buildlog
+          cp "$GITHUB_WORKSPACE/english/build.log" . 2>/dev/null || true
+          cp "$GITHUB_WORKSPACE/english/verify.log" . 2>/dev/null || true
+          tail -c 60000 build.log > build-tail.log 2>/dev/null || true
+          rm -f build.log
+          echo "run=$GITHUB_RUN_NUMBER sha=$GITHUB_SHA status=${{ job.status }}" > status.txt
+          git add -A
+          git -c user.name="github-actions" -c user.email="actions@users.noreply.github.com" commit -q -m "build log for run $GITHUB_RUN_NUMBER"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" english-buildlog

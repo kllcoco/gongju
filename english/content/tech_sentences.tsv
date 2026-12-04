@@ -1,0 +1,46 @@
+# 整句练习：看英文，先自己说中文意思，再翻开对答案。列之间用 Tab 隔开：英文句子	中文意思	关键词（空格隔开）	类型
+# 类型只用：报错 / 文档 / 论文
+No such file or directory	没有这个文件或目录	file directory	报错
+Permission denied	权限不够，被拒绝	permission denied	报错
+command not found	找不到这个命令	command found	报错
+cannot access 'data': No such file or directory	无法访问 'data'：没有这个文件或目录	access directory	报错
+syntax error near unexpected token	在一个没想到的记号附近出现语法错误	syntax unexpected token	报错
+LR: unbound variable	LR：这个变量没设过	unbound variable	报错
+export: `0.01': not a valid identifier	export：'0.01' 不是一个合法的名字	valid identifier	报错
+missing ']'	缺少 ']'	missing	报错
+integer expression expected	这里应该是一个整数表达式	integer expected	报错
+fatal: not a git repository	致命错误：这里不是一个 git 仓库	fatal repository	报错
+ModuleNotFoundError: No module named 'torch'	模块找不到错误：没有叫 torch 的模块	module	报错
+IndexError: list index out of range	索引错误：列表下标越界了	index range	报错
+AttributeError: 'NoneType' object has no attribute 'shape'	属性错误：'NoneType' 对象没有 shape 这个属性	attribute object shape	报错
+TypeError: unsupported operand type(s) for +: 'int' and 'str'	类型错误：整数和字符串不能用 + 相加	type	报错
+ValueError: could not convert string to float	值错误：没法把这个字符串转成浮点数	convert string float	报错
+CUDA out of memory. Tried to allocate 2.00 GiB	显卡内存不够了。试图分配 2.00 GiB	memory allocate	报错
+RuntimeError: Expected all tensors to be on the same device	运行时错误：所有张量应该在同一个设备上	tensor device expected	报错
+RuntimeError: shape mismatch	运行时错误：形状不匹配	shape	报错
+No space left on device	设备上没有剩余空间了	space device	报错
+Connection refused	连接被拒绝	refused	报错
+Could not resolve host: github.com	无法解析主机名 github.com（多半是网络或 DNS 有问题）	resolve	报错
+Killed	被强制结束了（训练时常见原因：内存不够，被系统杀掉）	killed	报错
+Terminated	已终止	terminated	报错
+Traceback (most recent call last):	回溯（最近一次调用在最后）：下面是出错时的调用路径，最下面那行最关键	traceback	报错
+warning: LF will be replaced by CRLF	警告：LF 换行会被替换成 CRLF（Windows 换行）	warning	报错
+Your branch is up to date with 'origin/main'.	你的分支和 origin/main 是一致的（没有落后也没有超前）。	branch	文档
+nothing to commit, working tree clean	没有要提交的东西，工作区是干净的	commit	文档
+Successfully installed torch-2.5.0	成功安装了 torch 2.5.0	install	文档
+Requirement already satisfied	需求已经满足了（这个包已经装过了）	already	文档
+Run the following command to install the dependencies.	运行下面这条命令来安装依赖。	command dependency install	文档
+This option is deprecated and will be removed in a future release.	这个选项已经弃用，以后的版本会删掉它。	deprecated release	文档
+If the problem persists, please open an issue.	如果问题一直存在，请提一个 issue。	issue	文档
+Make sure the virtual environment is activated.	确认虚拟环境已经激活了。	virtual activate	文档
+The checkpoint will be saved every 1000 steps.	每 1000 步会保存一个检查点。	checkpoint step	文档
+Set the environment variable before running the script.	运行脚本之前先设置这个环境变量。	environment variable script	文档
+We propose a simple yet effective method.	我们提出一种简单而有效的方法。	propose method	论文
+Our model outperforms the baseline on all benchmarks.	我们的模型在所有基准测试上都超过了基线。	outperform baseline benchmark	论文
+We conduct extensive experiments to demonstrate its effectiveness.	我们做了大量实验来证明它的有效性。	experiment demonstrate	论文
+The results are summarized in Table 2.	结果汇总在表 2 里。	result	论文
+Ablation studies show that each component contributes to the performance.	消融实验表明每个组成部分都对效果有贡献。	ablation	论文
+Training is unstable when the learning rate is too high.	学习率太高时，训练不稳定。	learning rate	论文
+We leave this for future work.	这个留到以后的工作再做。	future	论文
+Previous work has shown that scaling improves performance.	以前的工作已经表明，扩大规模能提升效果。	previous scale	论文
+Due to limited compute, we only train for one epoch.	由于算力有限，我们只训练了一轮。	epoch	论文

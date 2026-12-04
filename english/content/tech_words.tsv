@@ -1,0 +1,206 @@
+# 技术英语词表：一行一个词。列之间用 Tab 隔开：单词	中文意思	英文例句	例句中文	主题
+# 主题只用这几个：终端报错 / 命令行 / 编程 / 机器学习 / 大模型 / 论文 / 工程协作
+# 以 # 开头的行是注释，不会进 App。改完运行 python3 tools/build_data.py 重新生成数据。
+error	错误	error: file not found	错误：找不到文件	终端报错
+warning	警告	warning: this option is deprecated	警告：这个选项已经被弃用	终端报错
+fatal	致命的（程序没法继续了）	fatal: not a git repository	致命错误：这里不是一个 git 仓库	终端报错
+denied	被拒绝的	Permission denied	权限不够，被拒绝	终端报错
+permission	权限，许可	You do not have permission to write here.	你没有在这里写入的权限。	终端报错
+found	被找到（find 的过去式和过去分词；not found 里是过去分词）	command not found	找不到这个命令	终端报错
+exist	存在	The file does not exist.	这个文件不存在。	终端报错
+directory	目录，文件夹	No such file or directory	没有这个文件或目录	终端报错
+access	访问；使用权	cannot access 'data': No such file or directory	无法访问 'data'：没有这个文件或目录	终端报错
+unbound	未绑定的（变量没设过）	LR: unbound variable	LR：这个变量没设过	终端报错
+variable	变量	Set the variable before you use it.	用变量之前先给它赋值。	编程
+identifier	标识符（变量名、函数名这类名字）	not a valid identifier	不是一个合法的名字	终端报错
+valid	有效的，合法的	Please enter a valid path.	请输入一个有效的路径。	终端报错
+invalid	无效的，不合法的	invalid option -- 'z'	无效的选项 -- 'z'	终端报错
+unexpected	意外的，没想到的	syntax error near unexpected token	在一个没想到的记号附近出现语法错误	终端报错
+token	记号；（大模型里）词元	The model reads text as a sequence of tokens.	模型把文本当成一串词元来读。	大模型
+syntax	语法	SyntaxError: invalid syntax	语法错误：无效的语法	终端报错
+missing	缺少的，丢失的	missing ']'	缺少 ']'	终端报错
+expected	预期的，应该有的	integer expression expected	这里应该是一个整数表达式	终端报错
+failed	失败了	Build failed with 3 errors.	构建失败，有 3 个错误。	终端报错
+abort	中止，放弃	Aborting commit due to empty message.	提交信息是空的，中止提交。	终端报错
+terminated	被终止的	Terminated	已终止	终端报错
+killed	被杀死的（被强制结束）	Killed	被强制结束了	终端报错
+timeout	超时	Connection timeout after 30 seconds.	30 秒后连接超时。	终端报错
+refused	被拒绝的	Connection refused	连接被拒绝	终端报错
+resolve	解析；解决	Could not resolve host	无法解析这个主机名	终端报错
+traceback	回溯（Python 报错时列出的调用路径）	Traceback (most recent call last):	回溯（最近一次调用在最后）：	终端报错
+exception	异常	An exception was raised in the training loop.	训练循环里抛出了一个异常。	编程
+raise	抛出（异常）；提高	The function raises a ValueError if the input is empty.	输入为空时，这个函数会抛出 ValueError。	编程
+module	模块	ModuleNotFoundError: No module named 'torch'	模块找不到错误：没有叫 torch 的模块	终端报错
+attribute	属性	AttributeError: 'NoneType' object has no attribute 'shape'	属性错误：'NoneType' 对象没有 shape 这个属性	终端报错
+index	索引，下标	IndexError: list index out of range	索引错误：列表下标越界了	终端报错
+range	范围	The index is out of range.	下标超出了范围。	编程
+memory	内存	CUDA out of memory	显卡内存不够了	终端报错
+allocate	分配	Tried to allocate 2.00 GiB	试图分配 2.00 GiB	终端报错
+deprecated	已弃用的（以后会删掉，别再用）	This function is deprecated; use the new one instead.	这个函数已弃用，请改用新的那个。	终端报错
+default	默认的；默认值	The default learning rate is 0.001.	默认学习率是 0.001。	编程
+option	选项	Use the -h option to see help.	用 -h 选项查看帮助。	命令行
+argument	参数	The script needs two arguments.	这个脚本需要两个参数。	命令行
+parameter	参数（函数定义里的）；（模型的）参数	The model has 7 billion parameters.	这个模型有 70 亿个参数。	大模型
+usage	用法	usage: train.py [-h] [--lr LR]	用法：train.py [-h] [--lr LR]	命令行
+command	命令	Type the command and press Enter.	输入命令，然后按回车。	命令行
+execute	执行	You need execute permission to run this script.	运行这个脚本需要执行权限。	命令行
+executable	可执行的；可执行文件	The file is not executable.	这个文件不能执行。	命令行
+path	路径	Add the folder to your PATH.	把这个文件夹加进 PATH。	命令行
+absolute	绝对的	An absolute path starts with a slash.	绝对路径以斜杠开头。	命令行
+relative	相对的	A relative path depends on where you are.	相对路径取决于你现在站在哪。	命令行
+current	当前的	Print the current directory with pwd.	用 pwd 打印当前目录。	命令行
+home	家目录	Your home directory is /home/hp.	你的家目录是 /home/hp。	命令行
+root	根目录；管理员账户	Do not run the training as root.	不要用管理员账户跑训练。	命令行
+file	文件	Save the output to a file.	把输出存到一个文件里。	命令行
+folder	文件夹	Create a new folder for each experiment.	每个实验建一个新文件夹。	命令行
+create	创建	The command creates a new session.	这个命令会创建一个新会话。	命令行
+remove	删除，移除	Remove the old checkpoints to free disk space.	删掉旧的检查点，腾出硬盘空间。	命令行
+delete	删除	Deleted files cannot be recovered.	删掉的文件找不回来。	命令行
+copy	复制	Copy the config before you edit it.	改配置之前先复制一份。	命令行
+move	移动	Move the log into the archive folder.	把日志挪进归档文件夹。	命令行
+rename	重命名	Use mv to rename a file.	用 mv 给文件改名。	命令行
+list	列出；列表	List all files, including hidden ones.	列出所有文件，包括隐藏的。	命令行
+hidden	隐藏的	Hidden files start with a dot.	隐藏文件的名字以点开头。	命令行
+output	输出	The output is written to train.log.	输出写进了 train.log。	命令行
+input	输入	The script reads input from a file.	这个脚本从文件读取输入。	命令行
+standard	标准的	Errors go to standard error.	错误信息走标准错误通道。	命令行
+redirect	重定向	Redirect the output to a log file.	把输出重定向到日志文件。	命令行
+pipe	管道	Pipe the output into grep.	把输出用管道交给 grep。	命令行
+process	进程；处理	Each running program is a process.	每个运行中的程序都是一个进程。	命令行
+background	后台	Run the job in the background.	把这个任务放到后台跑。	命令行
+foreground	前台	Bring the job back to the foreground.	把这个任务调回前台。	命令行
+signal	信号	Ctrl+C sends an interrupt signal.	Ctrl+C 会发送一个中断信号。	命令行
+interrupt	中断	The training was interrupted by the user.	训练被用户中断了。	命令行
+session	会话	Detach from the session and the job keeps running.	从会话脱离以后，任务继续跑。	命令行
+detach	脱离，分离	Press Ctrl+B then d to detach.	按 Ctrl+B 再按 d 来脱离。	命令行
+attach	接上，连接	Attach to the session again tomorrow.	明天再接回这个会话。	命令行
+install	安装	Install the package with pip.	用 pip 安装这个包。	命令行
+package	包，软件包	The package is already installed.	这个包已经装好了。	命令行
+version	版本	Check the version with -V.	用 -V 查看版本。	命令行
+update	更新	Update the package list first.	先更新软件包列表。	命令行
+upgrade	升级	Upgrade pip to the latest version.	把 pip 升级到最新版。	命令行
+download	下载	Download the dataset to the data folder.	把数据集下载到 data 文件夹。	命令行
+compress	压缩	Compress the folder before uploading it.	上传之前先把文件夹压缩。	命令行
+extract	解压；提取	Extract the archive into the current folder.	把压缩包解到当前文件夹。	命令行
+archive	归档文件，压缩包	The archive contains all checkpoints.	这个压缩包里有所有检查点。	命令行
+disk	磁盘，硬盘	The disk is almost full.	硬盘快满了。	命令行
+space	空间	No space left on device	设备上没有剩余空间了	终端报错
+device	设备	Move the tensor to the GPU device.	把张量挪到 GPU 设备上。	机器学习
+environment	环境	Activate the virtual environment first.	先激活虚拟环境。	编程
+virtual	虚拟的	Each project has its own virtual environment.	每个项目有自己的虚拟环境。	编程
+activate	激活	Activate the environment before installing packages.	装包之前先激活环境。	编程
+dependency	依赖	The lock file records every dependency.	锁文件记录了每一个依赖。	编程
+configuration	配置	Keep the configuration in a YAML file.	把配置放在一个 YAML 文件里。	编程
+config	配置（configuration 的简写）	Edit the config and run the script again.	改一下配置，再运行一次脚本。	编程
+script	脚本	Write a script to back up the logs.	写个脚本来备份日志。	编程
+function	函数	Define the function before you call it.	先定义函数，再调用它。	编程
+return	返回	The function returns the loss value.	这个函数返回损失值。	编程
+loop	循环	The training loop runs for 10 epochs.	训练循环跑 10 轮。	编程
+condition	条件	The condition is false, so the else branch runs.	条件不成立，所以执行 else 分支。	编程
+string	字符串	Wrap the string in double quotes.	把字符串用双引号包起来。	编程
+integer	整数	The batch size must be an integer.	批大小必须是整数。	编程
+float	浮点数（带小数点的数）	The learning rate is a float.	学习率是一个浮点数。	编程
+boolean	布尔值（真或假）	The flag is a boolean: true or false.	这个开关是布尔值：真或假。	编程
+array	数组	Convert the list to a NumPy array.	把列表转成 NumPy 数组。	编程
+object	对象	Everything in Python is an object.	Python 里一切都是对象。	编程
+class	类	Define a class for the model.	为模型定义一个类。	编程
+instance	实例	Create an instance of the model class.	创建模型类的一个实例。	编程
+method	方法（类里的函数）	Call the forward method.	调用 forward 方法。	编程
+import	导入	Import torch at the top of the file.	在文件开头导入 torch。	编程
+library	库	PyTorch is a deep learning library.	PyTorch 是一个深度学习库。	编程
+compile	编译	Compile the model for faster training.	编译模型，让训练更快。	编程
+debug	调试	Add print statements to debug the code.	加几行打印语句来调试代码。	编程
+bug	程序错误，漏洞	There is a bug in the data loader.	数据加载器里有个 bug。	编程
+fix	修复	This commit fixes the shape mismatch.	这个提交修复了形状不匹配的问题。	编程
+test	测试	Run the tests before you push.	推送之前先跑测试。	编程
+log	日志；记录	Check the log to see where it failed.	看日志，找到在哪失败的。	编程
+print	打印	Print the shape of the tensor.	打印张量的形状。	编程
+format	格式；格式化	The date format is year-month-day.	日期格式是 年-月-日。	编程
+parse	解析	Parse the arguments with argparse.	用 argparse 解析参数。	编程
+encode	编码	Encode the text into token IDs.	把文本编码成词元编号。	大模型
+decode	解码	Decode the token IDs back into text.	把词元编号解码回文本。	大模型
+batch	批，一批	Each batch contains 32 samples.	每一批包含 32 个样本。	机器学习
+epoch	轮（把整个数据集完整过一遍）	The model was trained for 3 epochs.	模型训练了 3 轮。	机器学习
+step	步	Save a checkpoint every 1000 steps.	每 1000 步存一个检查点。	机器学习
+iteration	迭代，一次循环	Each iteration updates the weights once.	每次迭代更新一次权重。	机器学习
+loss	损失（模型错得有多离谱）	The loss went down from 3.2 to 1.8.	损失从 3.2 降到了 1.8。	机器学习
+gradient	梯度	The gradient tells us which way to change the weights.	梯度告诉我们权重该往哪个方向改。	机器学习
+weight	权重	The weights are updated after each step.	每一步之后都会更新权重。	机器学习
+bias	偏置；偏见	The layer has a weight and a bias.	这一层有一个权重和一个偏置。	机器学习
+tensor	张量（多维数组）	A tensor is like a NumPy array that can run on a GPU.	张量就像能在 GPU 上跑的 NumPy 数组。	机器学习
+shape	形状（每一维有多大）	The shape of the tensor is (32, 128).	这个张量的形状是 (32, 128)。	机器学习
+dimension	维度	Add a new dimension at the front.	在最前面加一个新维度。	机器学习
+matrix	矩阵	Multiply the two matrices.	把两个矩阵相乘。	机器学习
+vector	向量	Each word is turned into a vector.	每个词都被转成一个向量。	机器学习
+dataset	数据集	Split the dataset into train and test sets.	把数据集分成训练集和测试集。	机器学习
+sample	样本；采样	The dataset has 50,000 samples.	这个数据集有 5 万个样本。	机器学习
+label	标签	Each image has a label.	每张图片都有一个标签。	机器学习
+train	训练	Train the model on a single GPU.	在一张 GPU 上训练模型。	机器学习
+validation	验证	The validation loss started to go up.	验证集上的损失开始上升了。	机器学习
+evaluate	评估	Evaluate the model on the test set.	在测试集上评估模型。	机器学习
+accuracy	准确率	The accuracy is 92 percent.	准确率是 92%。	机器学习
+overfitting	过拟合（把训练数据背下来了，换了新数据就不行）	The gap between train and validation loss shows overfitting.	训练损失和验证损失差得多，说明过拟合了。	机器学习
+optimizer	优化器（负责按梯度更新权重）	We use the AdamW optimizer.	我们用 AdamW 优化器。	机器学习
+learning rate	学习率（每次更新走多大一步）	A learning rate that is too high makes the loss explode.	学习率太大，损失会炸掉。	机器学习
+schedule	调度；计划表	Use a cosine learning rate schedule.	用余弦学习率调度。	机器学习
+warmup	预热（名词；训练刚开始时学习率慢慢升上去）	Use a warmup of 500 steps.	用 500 步的预热。	机器学习
+checkpoint	检查点（训练途中存下来的模型）	Resume training from the last checkpoint.	从最后一个检查点接着训练。	机器学习
+resume	继续，恢复	The script can resume from a checkpoint.	这个脚本可以从检查点继续。	机器学习
+inference	推理（用训练好的模型做预测）	Inference is much cheaper than training.	推理比训练便宜得多。	大模型
+layer	层	The model has 12 transformer layers.	这个模型有 12 层 transformer。	大模型
+attention	注意力（机制）	Attention lets each token look at the others.	注意力让每个词元都能看到其他词元。	大模型
+transformer	Transformer（大模型的基础结构）	GPT is a decoder-only transformer.	GPT 是只有解码器的 transformer。	大模型
+embedding	嵌入（把词变成向量）	The embedding size is 768.	嵌入维度是 768。	大模型
+vocabulary	词表	The vocabulary has 50,000 tokens.	词表有 5 万个词元。	大模型
+tokenizer	分词器	The tokenizer splits text into tokens.	分词器把文本切成词元。	大模型
+context	上下文	The context window is 8,000 tokens.	上下文窗口是 8000 个词元。	大模型
+prompt	提示词	Write a clear prompt.	写一个清楚的提示词。	大模型
+pretrain	预训练	The model is pretrained on web text.	这个模型在网页文本上做了预训练。	大模型
+fine-tune	微调	Fine-tune the model on your own data.	用你自己的数据微调模型。	大模型
+generate	生成	The model generates one token at a time.	模型一次生成一个词元。	大模型
+probability	概率	The model outputs a probability for every token.	模型给每个词元输出一个概率。	大模型
+sampling	采样	Sampling with a high temperature gives more random text.	温度高时采样，生成的文本更随机。	大模型
+temperature	温度（控制生成有多随机）	Set the temperature to 0 for deterministic output.	把温度设成 0，输出就是固定的。	大模型
+benchmark	基准测试	The model scores well on the benchmark.	这个模型在基准测试上分数很高。	大模型
+agent	智能体	The agent calls tools to finish the task.	智能体调用工具来完成任务。	大模型
+architecture	架构	The paper proposes a new architecture.	这篇论文提出了一种新架构。	论文
+propose	提出	We propose a simple method.	我们提出一个简单的方法。	论文
+contribution	贡献	Our main contribution is a new training recipe.	我们的主要贡献是一套新的训练方法。	论文
+approach	方法，途径	This approach does not need labeled data.	这种方法不需要带标签的数据。	论文
+baseline	基线（拿来对比的标准方法）	Our model beats the baseline by 3 points.	我们的模型比基线高 3 分。	论文
+outperform	胜过，超过	The small model outperforms the larger one.	小模型的表现超过了大模型。	论文
+demonstrate	证明，展示	We demonstrate that the method scales well.	我们证明这个方法扩展性很好。	论文
+experiment	实验	All experiments run on 8 GPUs.	所有实验都在 8 张 GPU 上跑。	论文
+result	结果	The results are shown in Table 2.	结果见表 2。	论文
+ablation	消融（拿掉一部分，看影响多大）	The ablation study shows each part matters.	消融实验表明每一部分都有用。	论文
+significant	显著的，重要的	There is a significant improvement.	有显著的提升。	论文
+improve	提升，改进	Data cleaning improves the results.	清洗数据能提升结果。	论文
+efficient	高效的	The method is more memory-efficient.	这个方法更省内存。	论文
+scale	规模；扩大规模	Performance improves as we scale the model.	模型规模越大，表现越好。	论文
+limitation	局限	We discuss the limitations in Section 6.	我们在第 6 节讨论局限。	论文
+previous	以前的	Previous work focused on small models.	以前的工作关注的是小模型。	论文
+recent	最近的	Recent models use longer context.	最近的模型用更长的上下文。	论文
+existing	现有的	Existing methods need a lot of data.	现有的方法需要大量数据。	论文
+however	然而	However, the cost is very high.	然而，成本很高。	论文
+therefore	因此	Therefore, we use a smaller batch size.	因此，我们用了更小的批大小。	论文
+respectively	分别地	The two models reach 80% and 85%, respectively.	两个模型分别达到 80% 和 85%。	论文
+appendix	附录	More details are in the appendix.	更多细节在附录里。	论文
+figure	图	See Figure 3 for the loss curve.	损失曲线见图 3。	论文
+repository	（代码）仓库	Clone the repository from GitHub.	从 GitHub 克隆这个仓库。	工程协作
+commit	提交	Write a clear commit message.	写清楚提交信息。	工程协作
+branch	分支	Create a new branch for the feature.	给这个功能新建一个分支。	工程协作
+merge	合并	Merge the branch into main.	把分支合并进 main。	工程协作
+conflict	冲突	Fix the merge conflict by hand.	手动解决合并冲突。	工程协作
+push	推送	Push your commits to GitHub.	把你的提交推送到 GitHub。	工程协作
+pull	拉取	Pull the latest changes first.	先拉取最新的改动。	工程协作
+clone	克隆（把仓库完整下载下来）	Clone the repo and install the dependencies.	克隆仓库，装好依赖。	工程协作
+issue	问题（GitHub 上提的问题单）	Open an issue if you find a bug.	发现 bug 就开一个 issue。	工程协作
+review	审查；复习	Ask a teammate to review your code.	请队友审查你的代码。	工程协作
+release	发布；发布版本	Download the APK from the latest release.	从最新发布版里下载 APK。	工程协作
+documentation	文档	Read the documentation before asking.	提问之前先读文档。	工程协作
+server	服务器	Log in to the GPU server with SSH.	用 SSH 登录 GPU 服务器。	工程协作
+remote	远程的	Run the training on a remote server.	在远程服务器上跑训练。	工程协作
+local	本地的	Test it on your local machine first.	先在你本地电脑上测试。	工程协作
+deploy	部署	Deploy the model as an API.	把模型部署成一个 API。	工程协作
+request	请求	The server received 100 requests per second.	服务器每秒收到 100 个请求。	工程协作
+response	响应，回复	The response took 2 seconds.	这个响应用了 2 秒。	工程协作

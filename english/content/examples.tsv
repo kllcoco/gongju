@@ -1,0 +1,293 @@
+# 例句表：给词配例句（技术词表里已经自带例句，这里主要补日常词）。列之间用 Tab：单词	英文例句	中文
+# 同一个词可以写多行，表示多条例句。日常和技术场景混着写。
+the	Open the file and read the first line.	打开这个文件，读第一行。
+be	The model will be ready tomorrow.	模型明天就能准备好。
+be	I want to be an engineer.	我想成为一名工程师。
+and	I study in the morning and at noon.	我早上和中午学习。
+of	This is the last part of the course.	这是课程的最后一部分。
+in	The logs are in this folder.	日志在这个文件夹里。
+in	I will finish it in two days.	我两天之内会做完。
+to	Send the file to me.	把文件发给我。
+to	I go to work at eight.	我八点去上班。
+have	I have a question.	我有一个问题。
+have	We have trained the model for 3 epochs.	我们已经把模型训练了 3 轮。
+it	It works on my computer.	它在我电脑上能跑。
+that	I know that you are busy.	我知道你很忙。
+that	Use the file that I sent you.	用我发给你的那个文件。
+for	This book is for beginners.	这本书是给初学者的。
+for	Train the model for ten epochs.	把模型训练十轮。
+you	Can you help me?	你能帮我吗？
+he	He works at a mining company.	他在一家矿业公司工作。
+with	I solved the problem with a short script.	我用一个小脚本解决了这个问题。
+with	She lives with her parents.	她和父母住在一起。
+on	The book is on the table.	书在桌子上。
+on	The model runs on a GPU.	模型在 GPU 上运行。
+do	What do you do every morning?	你每天早上做什么？
+do	Do not run this command as root.	不要用管理员身份运行这个命令。
+say	What did the error message say?	报错信息说了什么？
+this	This script backs up the logs.	这个脚本会备份日志。
+they	They finished the project last week.	他们上周完成了这个项目。
+at	The meeting starts at nine.	会议九点开始。
+at	Save a checkpoint at step 1000.	在第 1000 步存一个检查点。
+but	The code is short, but it is hard to read.	代码很短，但是很难读懂。
+we	We learn English every day.	我们每天学英语。
+from	I come from China.	我来自中国。
+from	Load the weights from the checkpoint.	从检查点加载权重。
+not	The file is not here.	文件不在这里。
+by	The bug was found by a user.	这个 bug 是一个用户发现的。
+by	I go to work by car.	我开车去上班。
+she	She is a good teacher.	她是个好老师。
+or	Do you want tea or coffee?	你要茶还是咖啡？
+as	I work as an engineer.	我的工作是工程师。
+as	Save the output as a text file.	把输出存成一个文本文件。
+what	What is your name?	你叫什么名字？
+what	What does this option do?	这个选项是干什么用的？
+go	Let's go home.	我们回家吧。
+go	Go to the settings page.	去设置页面。
+their	The students left their bags in the classroom.	学生们把书包落在了教室里。
+can	Can you read this error?	你能看懂这个报错吗？
+can	You can change the learning rate here.	你可以在这里改学习率。
+who	Who wrote this code?	这段代码是谁写的？
+get	I get up at five every day.	我每天五点起床。
+get	Did you get my message?	你收到我的消息了吗？
+if	If it rains, we will stay at home.	如果下雨，我们就待在家里。
+if	If the loss goes up, stop the training.	如果损失上升，就停止训练。
+would	Would you like some water?	你想喝点水吗？
+her	I called her yesterday.	我昨天给她打了电话。
+all	All the tests passed.	所有测试都通过了。
+my	My laptop is very slow.	我的笔记本电脑很慢。
+make	I make breakfast every morning.	我每天早上做早饭。
+make	Make sure the path is correct.	确认路径是对的。
+about	This book is about machine learning.	这本书讲的是机器学习。
+about	It takes about two hours.	大约要两个小时。
+know	I don't know the answer.	我不知道答案。
+will	I will call you tomorrow.	我明天给你打电话。
+will	The script will create a new folder.	这个脚本会新建一个文件夹。
+up	Turn up the volume.	把音量调大。
+up	The loss went up after step 500.	第 500 步之后损失上升了。
+one	I have one brother.	我有一个兄弟。
+time	What time is it?	现在几点？
+time	Training takes a long time.	训练要花很长时间。
+there	There is a bug in the code.	代码里有一个 bug。
+year	I will go back to China next year.	我明年回中国。
+so	It was late, so I went to bed.	太晚了，所以我去睡了。
+think	I think this method is better.	我觉得这个方法更好。
+when	Call me when you arrive.	你到了给我打电话。
+when	Save the model when training finishes.	训练结束时保存模型。
+which	Which file did you change?	你改了哪个文件？
+them	I put the files in a folder and zipped them.	我把文件放进一个文件夹，然后压缩了它们。
+some	I need some help.	我需要一些帮助。
+me	Please tell me the truth.	请告诉我实话。
+people	Many people use Linux on servers.	很多人在服务器上用 Linux。
+take	Take a break after one hour.	学一个小时后休息一下。
+take	The download will take ten minutes.	下载要花十分钟。
+out	Get out of the session with Ctrl+B and d.	按 Ctrl+B 再按 d 脱离会话（会话还在后台运行）。
+out	The printer ran out of paper.	打印机没纸了。
+into	Put the files into the backup folder.	把文件放进备份文件夹。
+just	I just finished my homework.	我刚做完作业。
+see	I can't see the screen clearly.	我看不清屏幕。
+see	See the documentation for details.	详情见文档。
+him	I sent him an email.	我给他发了一封邮件。
+your	Is this your phone?	这是你的手机吗？
+come	Come here, please.	请过来。
+could	Could you speak more slowly?	你能说慢一点吗？
+could	Could not open the file.	没能打开这个文件。
+now	I am busy now.	我现在很忙。
+than	This laptop is faster than my old one.	这台笔记本比我的旧电脑快。
+like	I like reading.	我喜欢读书。
+like	It looks like a network problem.	这看起来像是网络问题。
+other	Do you have any other questions?	你还有别的问题吗？
+how	How do I install this package?	这个包怎么装？
+then	Install the package, then run the script.	先装好包，然后运行脚本。
+its	The company changed its name.	这家公司改了名字。
+our	Our team has five people.	我们团队有五个人。
+two	I have two monitors.	我有两个显示器。
+more	I need more time.	我需要更多时间。
+these	These files are too large.	这些文件太大了。
+want	I want to learn English.	我想学英语。
+way	This is the fastest way to the station.	这是去车站最快的路。
+way	There is a better way to do this.	有个更好的办法来做这件事。
+look	Look at the last line of the log.	看日志的最后一行。
+first	First, open a terminal.	首先，打开一个终端。
+also	I also speak a little English.	我也会说一点英语。
+new	I bought a new phone.	我买了一部新手机。
+new	Create a new branch for this feature.	为这个功能新建一个分支。
+because	I was late because of the traffic.	因为堵车，我迟到了。
+day	I study three hours a day.	我每天学三个小时。
+use	I use my phone to learn English.	我用手机学英语。
+use	Use the -h option to see help.	用 -h 选项查看帮助。
+no	There is no milk in the fridge.	冰箱里没有牛奶了。
+man	The man at the door is my father.	门口那个男人是我爸爸。
+find	I can't find my keys.	我找不到钥匙了。
+find	Use grep to find the error in the log.	用 grep 在日志里找报错。
+here	Put your bag here.	把包放这里。
+thing	The first thing to do is back up the data.	要做的第一件事是备份数据。
+give	Give me a minute.	给我一分钟。
+many	How many GPUs do you have?	你有几张 GPU？
+well	She speaks English very well.	她英语说得很好。
+only	There is only one bug left.	只剩一个 bug 了。
+those	Those days were hard.	那些日子很难熬。
+tell	Tell me what happened.	告诉我发生了什么。
+very	The test was very easy.	这次考试很简单。
+even	Even a small change can break the code.	哪怕一个小改动也可能把代码弄坏。
+back	I will be back in ten minutes.	我十分钟后回来。
+back	Back up your files before you upgrade.	升级之前先备份文件。
+any	Do you have any questions?	你有什么问题吗？
+good	This is a good idea.	这是个好主意。
+woman	The woman next to me is a doctor.	我旁边那位女士是医生。
+through	Read through the whole document.	把整个文档从头读一遍。
+life	Life in Africa is very different.	在非洲的生活很不一样。
+child	The child is playing in the yard.	孩子在院子里玩。
+work	I work from eight to five.	我从八点工作到五点。
+work	The script does not work.	这个脚本不能用。
+down	Sit down, please.	请坐。
+down	The server is down.	服务器挂了。
+may	It may rain tomorrow.	明天可能下雨。
+after	I go for a walk after dinner.	我晚饭后去散步。
+should	You should sleep earlier.	你应该早点睡。
+call	Call me tonight.	今晚给我打电话。
+call	The function calls itself.	这个函数调用它自己。
+world	English is used all over the world.	全世界都用英语。
+over	The training is over.	训练结束了。
+school	He goes to school by bus.	他坐公交车上学。
+still	Are you still at work?	你还在上班吗？
+still	The process is still running.	进程还在跑。
+try	Try again later.	稍后再试。
+last	I saw him last week.	我上周见过他。
+ask	Can I ask you a question?	我能问你一个问题吗？
+need	I need a new laptop.	我需要一台新笔记本电脑。
+too	This box is too heavy.	这个箱子太重了。
+feel	I feel tired today.	我今天觉得很累。
+three	I study three hours every day.	我每天学三个小时。
+state	Save the state of the optimizer.	保存优化器的状态。
+never	I never drink coffee at night.	我晚上从不喝咖啡。
+become	He wants to become a teacher.	他想当老师。
+between	What is the difference between these two files?	这两个文件有什么区别？
+high	The price is too high.	价格太高了。
+something	I want to tell you something.	我想告诉你一件事。
+really	I really like this song.	我真的很喜欢这首歌。
+most	Most people agree with you.	大多数人同意你的看法。
+another	Can I have another cup of tea?	能再给我一杯茶吗？
+much	How much does it cost?	这个多少钱？
+family	I miss my family.	我想念我的家人。
+own	I want my own house.	我想要自己的房子。
+leave	I leave home at seven.	我七点离开家。
+put	Put the phone on the desk.	把手机放在桌上。
+old	My laptop is five years old.	我的笔记本电脑用了五年了。
+while	Don't use your phone while driving.	开车时别用手机。
+mean	What does this word mean?	这个词是什么意思？
+keep	Keep the terminal open.	保持终端开着。
+student	I am a student of this course.	我是这门课的学生。
+why	Why did the training stop?	训练为什么停了？
+let	Let me check the log.	让我看看日志。
+great	That's a great idea!	这主意太好了！
+same	We use the same password.	我们用同一个密码。
+big	This file is too big to send.	这个文件太大，发不出去。
+group	Split the students into three groups.	把学生分成三组。
+begin	The class begins at six.	课六点开始。
+seem	You seem tired.	你看起来很累。
+country	China is a big country.	中国是一个大国。
+help	Thank you for your help.	谢谢你的帮助。
+talk	Let's talk about it tomorrow.	我们明天再谈这件事。
+where	Where is the log file?	日志文件在哪？
+turn	Turn left at the corner.	在拐角处左转。
+turn	It is your turn.	轮到你了。
+problem	There is a problem with the network.	网络出了问题。
+every	I learn new words every day.	我每天都学新单词。
+start	The training will start in five minutes.	训练五分钟后开始。
+hand	Raise your hand if you have a question.	有问题就举手。
+might	It might take a few hours.	可能要花几个小时。
+show	Show me your code.	给我看看你的代码。
+show	The results show that the method works.	结果表明这个方法有效。
+part	This is the hardest part.	这是最难的部分。
+against	I am against this plan.	我反对这个计划。
+place	This is a good place to study.	这是个学习的好地方。
+such	I have never seen such a big file.	我从没见过这么大的文件。
+again	Please say it again.	请再说一遍。
+few	I have a few questions.	我有几个问题。
+case	In this case, restart the server.	在这种情况下，重启服务器。
+week	I study six days a week.	我一周学六天。
+company	He works for a big company.	他在一家大公司工作。
+system	The system needs an update.	系统需要更新。
+each	Each student has a laptop.	每个学生都有一台笔记本电脑。
+right	You are right.	你说得对。
+right	Turn right at the next street.	下一个路口右转。
+program	I wrote a small program.	我写了一个小程序。
+hear	Can you hear me?	你能听见我说话吗？
+question	That is a good question.	这是个好问题。
+during	Don't close the laptop during training.	训练期间别合上笔记本。
+play	The children play football after school.	孩子们放学后踢足球。
+government	The government built a new road.	政府修了一条新路。
+run	I run every morning.	我每天早上跑步。
+run	Run the script again.	把脚本再运行一次。
+small	Use a small batch size.	用一个小一点的批大小。
+number	What is your phone number?	你的电话号码是多少？
+off	Turn off the light.	把灯关掉。
+always	I always check the log first.	我总是先看日志。
+night	I go to bed at ten every night.	我每晚十点睡觉。
+live	I live in Zimbabwe.	我住在津巴布韦。
+point	That is a good point.	这一点说得好。
+believe	I believe you can do it.	我相信你能做到。
+hold	Hold the Ctrl key and press B.	按住 Ctrl 键再按 B。
+today	What is the date today?	今天几号？
+bring	Bring your laptop tomorrow.	明天带上你的笔记本电脑。
+happen	What happened to the server?	服务器出什么事了？
+next	See you next week.	下周见。
+without	I can't work without coffee.	没有咖啡我没法工作。
+before	Back up the data before you delete anything.	删东西之前先备份数据。
+large	The dataset is very large.	这个数据集很大。
+million	The model has 100 million parameters.	这个模型有一亿个参数。
+must	You must finish this today.	你今天必须做完这个。
+under	The cat is under the bed.	猫在床底下。
+water	Drink more water.	多喝水。
+room	My room is small but clean.	我的房间小但干净。
+write	Write your name here.	在这里写上你的名字。
+write	The script writes the result to a file.	这个脚本把结果写进一个文件。
+mother	My mother cooks very well.	我妈妈做饭很好吃。
+money	I am saving money.	我在存钱。
+story	Tell me a story.	给我讲个故事。
+young	He is young but very smart.	他年轻但很聪明。
+fact	In fact, the bug was in the data.	实际上，bug 出在数据上。
+month	I will finish chapter 4 this month.	我这个月会学完第 4 章。
+different	The two results are different.	两个结果不一样。
+study	I study English every evening.	我每天晚上学英语。
+book	I am reading a book about AI.	我在读一本讲人工智能的书。
+eye	Close your eyes and rest.	闭上眼睛休息一下。
+job	I want a job in AI.	我想找一份人工智能方面的工作。
+word	What does this word mean?	这个词什么意思？
+business	He runs a small business.	他经营一家小公司。
+side	Put the logs on the left side.	把日志放在左边。
+kind	What kind of music do you like?	你喜欢哪种音乐？
+head	I have a headache.	我头疼。
+far	Is it far from here?	离这里远吗？
+long	How long does training take?	训练要多久？
+both	Both methods work.	两种方法都行。
+little	I speak a little English.	我会说一点英语。
+house	They live in a big house.	他们住在一栋大房子里。
+yes	Yes, I understand.	是的，我明白了。
+since	I have lived here since 2024.	我从 2024 年起就住在这里。
+provide	The company provides free lunch.	公司提供免费午餐。
+service	The service is down.	这个服务挂了。
+around	The training takes around three hours.	训练大约要三个小时。
+friend	He is my best friend.	他是我最好的朋友。
+important	Sleep is important.	睡眠很重要。
+father	My father taught me to drive.	我爸爸教我开车。
+sit	Sit next to me.	坐我旁边。
+away	Go away!	走开！
+until	Wait until the download finishes.	等到下载完成。
+power	The power went out.	停电了。
+hour	I study one hour in the morning.	我早上学一个小时。
+game	Let's play a game.	我们玩个游戏吧。
+often	I often forget new words.	我经常忘记新单词。
+yet	The model is not ready yet.	模型还没准备好。
+line	Read the last line of the log.	读日志的最后一行。
+end	At the end of the day, save your work.	一天结束时，保存你的工作。
+among	He is the youngest among us.	他是我们当中最年轻的。
+ever	Have you ever used Linux?	你用过 Linux 吗？
+stand	Please stand up.	请站起来。
+bad	The weather is bad today.	今天天气不好。
+lose	Don't lose your password.	别把密码弄丢了。
+member	He is a member of our team.	他是我们团队的成员。
+pay	I pay the rent every month.	我每个月交房租。
+law	Everyone must follow the law.	每个人都必须遵守法律。
+meet	Nice to meet you.	很高兴认识你。

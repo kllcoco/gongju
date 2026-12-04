@@ -1,0 +1,667 @@
+# 语法课：通用英语语法，从词性讲到从句、虚拟、倒装；最后一个单元是技术英语专题。
+# 例句生活和技术场景混着用。
+# 格式（一行一项，行首的标记决定是什么）：
+#   ### 单元名                  开始新的单元
+#   ## 课号 | 标题              开始新的一课（课号全书唯一）
+#   规则：一句话规则
+#   讲：讲解（可以多行"讲："）
+#   例：英文 | 中文 | 语法点说明
+#   易错：容易错的地方（可以多行）
+#   题：题干（___ 表示空） | 选项1 / 选项2 / 选项3 | 正确是第几个（从 1 开始） | 解析
+# 选项之间用" / "（前后有空格）隔开，选项内容里别再出现这个符号。
+# 以单个 # 开头的是注释。改完运行 python3 tools/build_data.py 重新生成。
+
+### 第一单元 词类：英语的词分几种
+
+## 1 | 词性总览：十种词各管什么
+规则：英语的词按用法分成十类，最常用的是名词、动词、形容词、副词；查词典时先看词性，才知道它在句子里怎么用。
+讲：名词（n.）：人、东西、概念，比如 book、file、idea。动词（v.）：动作或状态，比如 run、install、be。
+讲：形容词（adj.）：修饰名词，说"什么样的"，比如 big、valid。副词（adv.）：修饰动词或形容词，说"怎么样地、多么"，比如 quickly、very。
+讲：代词（pron.）代替名词，比如 it、they；介词（prep.）表示关系，比如 in、on、from；连词（conj.）连接词和句子，比如 and、but、because。
+讲：冠词（art.）只有 a、an、the；数词（num.）比如 one、first；感叹词（int.）比如 oh、wow。
+讲：同一个词常常有好几种词性：run 可以是动词"跑、运行"，也可以是名词"一次运行"；词典里 vt. 是及物动词，vi. 是不及物动词。
+例：The new model runs quickly. | 新模型跑得很快。 | The 冠词，new 形容词，model 名词，runs 动词，quickly 副词
+例：I run every morning. | 我每天早上跑步。 | run 是动词
+例：This is my first run. | 这是我的第一次运行。 | run 是名词
+例：She is very happy. | 她很开心。 | very 副词修饰形容词 happy
+易错：看到不认识的词，先判断它在句子里是什么词性，再去词典里找对应词性的意思，别只看第一个意思。
+题：The training is slow. 里 slow 是什么词性？ | 形容词 / 副词 / 动词 | 1 | 说明 training 是什么样的，是形容词。
+题：词典里 vt. 表示什么？ | 及物动词 / 不及物动词 / 形容词 | 1 | vt. = transitive verb，及物动词，后面可以直接跟宾语。
+题：He speaks English well. 里 well 是什么词性？ | 副词 / 形容词 / 名词 | 1 | 修饰动词 speaks，说"说得怎么样"，是副词。
+
+## 2 | 名词：可数、不可数、单复数
+规则：能一个一个数的叫可数名词，有单复数；数不清的（水、信息、建议）叫不可数名词，没有复数，前面不用 a。
+讲：复数一般加 -s：file → files；以 s、x、ch、sh 结尾加 -es：box → boxes，batch → batches。
+讲：辅音字母 + y 结尾，变 y 为 i 加 -es：library → libraries；但 key → keys（元音 + y 直接加 s）。
+讲：不规则的要记：man → men，child → children，datum → data，index → indices（也可以说 indexes）。
+讲：常见不可数名词：water、information、advice、software、hardware、equipment、research。要说"一条"，用 a piece of：a piece of advice。
+例：I have two laptops. | 我有两台笔记本电脑。 | 可数，复数加 s
+例：Split the data into batches. | 把数据分成几批。 | batch → batches
+例：Can you give me some advice? | 能给我一些建议吗？ | advice 不可数
+例：This software is free. | 这个软件是免费的。 | software 不可数，不加 s
+易错：information、advice、software、equipment 不加 s，也不能说 an information。
+题：一个 batch 的复数是？ | batches / batchs / batch | 1 | 以 ch 结尾加 es。
+题：下面哪个对？ | some useful information / an useful information / some useful informations | 1 | information 不可数，没有复数也不用 a/an。
+题：library 的复数是？ | libraries / librarys / library | 1 | 辅音 r + y，变 y 为 i 加 es。
+
+## 3 | 冠词：a、an、the，什么时候不用
+规则：第一次提到、随便一个，用 a / an；双方都知道是哪一个，用 the；泛指一类、不可数名词、复数泛指，常常不用冠词。
+讲：a 还是 an 看读音：元音音素开头用 an：an apple、an error、an hour（h 不发音）；其他用 a：a book、a user（读 you）、a GPU。
+讲：the = 特指：Close the door.（那扇门，你知道是哪扇。）世界上独一无二的也用 the：the sun、the internet。
+讲：不用冠词的情况：泛指复数 Dogs are friendly.；不可数泛指 Water is important.；三餐、球类、学科：have lunch、play football、study math。
+例：I bought a phone and an umbrella. | 我买了一部手机和一把伞。 | umbrella 元音开头用 an
+例：The phone is very cheap. | 那部手机很便宜。 | 第二次提到，用 the
+例：An error occurred. | 出现了一个错误。 | error 元音开头
+例：I have breakfast at six. | 我六点吃早饭。 | 三餐前不用冠词
+易错：判断 a/an 只看读音：a university（读 you），an MBA（读 em）。
+题：It takes ___ hour to get there. | an / a / the | 1 | hour 的 h 不发音，读音以元音开头。
+题：Please open ___ window. It is hot. | the / a / an | 1 | 说话双方都知道是哪扇窗，用 the。
+题：I play ___ basketball every weekend. | 不填 / a / the | 1 | 球类运动前不用冠词。
+
+## 4 | 代词：我、我的、我自己
+规则：代词代替名词，分成人称代词（I/me）、物主代词（my/mine）、反身代词（myself）、指示代词（this/that）几种，按在句子里的位置选。
+讲：做主语用 I、you、he、she、it、we、they；做宾语用 me、you、him、her、it、us、them。
+讲：后面跟名词用 my、your、his、her、its、our、their；单独用（不跟名词）用 mine、yours、his、hers、ours、theirs。
+讲：反身代词 myself、yourself、itself……表示"自己"：The function calls itself.（函数调用它自己。）
+讲：this/these 指近处，that/those 指远处或前面提过的。
+例：He gave me his laptop. | 他把他的笔记本电脑给了我。 | he 主语，me 宾语，his 物主
+例：This bag is mine. | 这个包是我的。 | mine 单独用
+例：I taught myself English. | 我自学了英语。 | myself 反身
+例：The function calls itself. | 这个函数调用它自己。 | itself 指函数本身
+易错：it's = it is，its = 它的。The model and its weights（模型和它的权重），不写 it's weights。
+题：Please send ___ the file. | me / I / my | 1 | 动词 send 后面做宾语，用 me。
+题：The company changed ___ name. | its / it's / it | 1 | 它的名字，用物主代词 its。
+题：This is not your phone. It is ___. | mine / my / me | 1 | 单独使用、不跟名词，用 mine。
+
+## 5 | 形容词和副词：什么样、怎么样
+规则：形容词修饰名词或放在 be 后面；副词修饰动词、形容词或整句。很多副词是形容词加 -ly。
+讲：形容词：a fast computer（快的电脑），The computer is fast.（电脑很快。）
+讲：副词：He runs fast.（他跑得快。）She speaks slowly.（她说得慢。）very、really、too 也是副词。
+讲：-ly 的变法：quick → quickly，easy → easily，careful → carefully。不规则：good → well，fast → fast，hard → hard。
+讲：系动词（be、look、feel、seem、become）后面跟形容词：You look tired.（你看起来很累。）不说 look tiredly。
+例：This is a simple method. | 这是个简单的方法。 | simple 形容词修饰 method
+例：The script runs quickly. | 这个脚本跑得很快。 | quickly 副词修饰 runs
+例：You did it well. | 你做得很好。 | good 的副词是 well
+例：The food smells good. | 饭菜闻起来很香。 | smell 是系动词，后面跟形容词
+易错：hard 当副词是"努力地"，hardly 是"几乎不"：I work hard（我努力工作）≠ I hardly work（我几乎不工作）。
+题：She speaks English very ___. | well / good / goodly | 1 | 修饰动词 speaks 用副词 well。
+题：Read the error message ___. | carefully / careful / care | 1 | 修饰动词 read，用副词 carefully。
+题：You look ___ today. | happy / happily / happiness | 1 | look 是系动词，后面跟形容词。
+
+## 6 | 比较级和最高级
+规则：两个比用比较级（-er 或 more）+ than；三个以上比用最高级（-est 或 most），前面加 the。
+讲：短词加 -er、-est：fast → faster → fastest，big → bigger → biggest（重读闭音节双写末尾字母）。
+讲：长词前面加 more、most：efficient → more efficient → most efficient。
+讲：不规则：good/well → better → best，bad → worse → worst，many/much → more → most，little → less → least。
+讲：一样：as ... as：This laptop is as fast as mine.（这台和我的一样快。）
+例：My new phone is lighter than the old one. | 我的新手机比旧的轻。 | light → lighter
+例：Our method is more efficient than the baseline. | 我们的方法比基线更高效。 | 长词用 more
+例：This is the best book I have read. | 这是我读过最好的书。 | good → best
+例：The model is twice as large as GPT-2. | 这个模型是 GPT-2 的两倍大。 | as ... as
+易错：不能叠用：写 better，不写 more better；写 the biggest，不写 the most biggest。
+题：This method is ___ than that one. | simpler / more simpler / simplest | 1 | simple 加 -r 变比较级，不能再加 more。
+题：She is ___ student in our class. | the tallest / taller / the most tall | 1 | 全班里比，用最高级 the tallest。
+题：bad 的比较级是？ | worse / badder / more bad | 1 | 不规则：bad → worse → worst。
+
+## 7 | 数词：数字、第几、大数字怎么读
+规则：基数词表示多少（one、two），序数词表示第几（first、second）；英语大数字每三位一节：thousand、million、billion。
+讲：序数词：first、second、third，之后一般加 th：fourth、fifth（注意拼写）、twelfth、twentieth。前面通常加 the：the first step。
+讲：大数字：1,000 = one thousand；1,000,000 = one million（一百万）；1,000,000,000 = one billion（十亿）。7B 模型 = 7 billion parameters = 70 亿参数。
+讲：小数读点：0.001 读 zero point zero zero one。百分比：90% 读 ninety percent。
+讲：hundred、thousand、million 前面有具体数字时不加 s：three million users；表示"成千上万"时加 s：millions of users。
+例：The model has 7 billion parameters. | 这个模型有 70 亿个参数。 | billion = 十亿
+例：This is my third attempt. | 这是我第三次尝试。 | third 序数词
+例：The learning rate is 0.0003. | 学习率是 0.0003。 | 读作 zero point zero zero zero three
+例：Millions of people use this app. | 有几百万人用这个 App。 | millions of 表示数量很多
+易错：中文的"万"英语里没有，一万 = ten thousand，一亿 = one hundred million。
+题：13B 的模型有多少参数？ | 130 亿 / 13 亿 / 1300 亿 | 1 | billion 是十亿，13 billion = 130 亿。
+题：five 的序数词是？ | fifth / fiveth / fivth | 1 | five → fifth，拼写特殊。
+题：There are three ___ people in this city. | million / millions / millions of | 1 | 前面有具体数字 three，million 不加 s。
+
+## 8 | 介词：时间、地点、方式
+规则：介词说明名词和别的词之间的关系；时间、地点有固定搭配，整块记。
+讲：时间：at 具体时刻（at 6 o'clock），on 某一天（on Monday、on May 1），in 月份年份、较长时间（in May、in 2026、in the morning）。
+讲：地点：at 一个点（at the door、at home），in 在里面（in the room、in the folder），on 在表面上（on the desk、on the screen）。
+讲：方式和工具：by car（坐车），with a pen（用笔），in English（用英语）。
+讲：技术里常见：on the GPU，in Python，from the checkpoint，to a file，for 10 epochs。
+例：I get up at five in the morning. | 我早上五点起床。 | at 时刻，in the morning
+例：The meeting is on Friday. | 会议在周五。 | on 某一天
+例：The logs are in the backup folder. | 日志在备份文件夹里。 | in 在里面
+例：I go to work by bus. | 我坐公交车上班。 | by 交通方式
+易错：in the morning，但 on Monday morning（具体某一天的早上用 on）；at night 是固定搭配。
+题：I was born ___ 2002. | in / on / at | 1 | 年份用 in。
+题：See you ___ Monday. | on / in / at | 1 | 星期几用 on。
+题：Write the answer ___ English. | in / by / with | 1 | 用某种语言，用 in。
+
+## 9 | 连词：把词和句子连起来
+规则：and 并列，but 转折，or 选择，so 结果，because 原因，although 让步；连词决定两半句的逻辑关系。
+讲：and 和、而且：I study and work.；but 但是：It is cheap but slow.；or 或者：Tea or coffee?
+讲：so 所以（后面是结果）：It was late, so I slept.；because 因为（后面是原因）：I slept because it was late.
+讲：although / though 虽然：Although it is old, it still works.（虽然旧，但还能用。）
+讲：英语里 because 和 so 不能同时用，although 和 but 也不能同时用；中文的"因为……所以……""虽然……但是……"要只选一个。
+例：I was tired, so I went to bed early. | 我累了，所以早早睡了。 | so 引出结果
+例：The test failed because the path was wrong. | 测试失败了，因为路径写错了。 | because 引出原因
+例：Although the model is small, it works well. | 虽然模型小，但效果很好。 | although 不和 but 连用
+例：Do you want to rest or continue? | 你想休息还是继续？ | or 选择
+易错：不说 Because it rained, so I stayed home. 只留一个：Because it rained, I stayed home.
+题：It was raining, ___ I took a taxi. | so / because / although | 1 | 后半句是结果，用 so。
+题：下面哪句对？ | Although he is busy, he helps me. / Although he is busy, but he helps me. / Although he is busy, so he helps me. | 1 | although 不能和 but、so 连用。
+题：I failed the test ___ I didn't study. | because / so / but | 1 | 后半句是原因，用 because。
+
+### 第二单元 句子的骨架
+
+## 10 | 句子成分：主谓宾定状补
+规则：每个句子都有主语（谁）和谓语（做什么）；其余的宾语、表语、定语、状语、补语都是围绕它们的。
+讲：主语：动作的发出者或句子在说谁。谓语：主语做什么，核心是动词。宾语：动作的对象。
+讲：表语：放在 be 等系动词后面，说主语是什么样：The file is large. 里 large 是表语。
+讲：定语：修饰名词（a large file 里的 large）。状语：说时间、地点、方式、原因（in the morning、quickly）。
+讲：读长句先找"主语 + 谓语"，再找宾语，最后看定语状语这些修饰，就不会迷路。
+例：I study English. | 我学英语。 | I 主语，study 谓语，English 宾语
+例：The log file is very large. | 日志文件非常大。 | log file 主语，is 谓语，large 表语
+例：The new script runs fast on Linux. | 新脚本在 Linux 上跑得很快。 | new 定语，fast 和 on Linux 是状语
+例：We trained the model for three days. | 我们把模型训练了三天。 | for three days 时间状语
+易错：一个简单句只有一个谓语动词：不说 I am study English，要么 I study，要么 I am studying。
+题：The script deletes old logs. 里的宾语是？ | old logs / the script / deletes | 1 | deletes 这个动作的对象是 old logs。
+题：She is a teacher. 里 a teacher 是什么成分？ | 表语 / 宾语 / 状语 | 1 | 跟在系动词 is 后面，说主语是什么，是表语。
+题：I go to the gym every evening. 里 every evening 是？ | 时间状语 / 宾语 / 主语 | 1 | 说明什么时候，是时间状语。
+
+## 11 | 五种基本句型
+规则：英语所有句子都能拆成五种骨架：主谓、主谓宾、主系表、主谓双宾、主谓宾宾补。
+讲：① 主谓：The program crashed.（程序崩了。）② 主谓宾：I read the log.（我读日志。）
+讲：③ 主系表：The weather is hot.（天气热。）④ 主谓双宾：He sent me a file.（他发给我一个文件。）
+讲：⑤ 主谓宾 + 宾补：This makes the code faster.（这让代码更快。）faster 补充说明宾语 the code。
+讲：分不清句子结构的时候，先套这五种，看属于哪一种。
+例：The server stopped. | 服务器停了。 | 主谓
+例：She bought a new laptop. | 她买了一台新笔记本电脑。 | 主谓宾
+例：Give me the password. | 把密码给我。 | 双宾：me 和 the password
+例：We keep the room clean. | 我们保持房间干净。 | 宾补：clean 说明 the room
+易错：双宾语可以把人挪到后面：send、give、show 这类用 to：He sent me a file = He sent a file to me；buy、make 这类用 for：He bought me a phone = He bought a phone for me。
+题：The training finished. 属于哪种句型？ | 主谓 / 主谓宾 / 主系表 | 1 | 只有主语和谓语，没有宾语。
+题：You make me happy. 里 happy 是？ | 宾语补足语 / 宾语 / 主语 | 1 | happy 补充说明宾语 me 的状态。
+题：He showed me the result. 有几个宾语？ | 两个 / 一个 / 没有 | 1 | me 和 the result，是双宾语。
+
+## 12 | There be 句型：某处有某物
+规则：There is / There are + 东西 + 地点 = 某处有某物；be 跟后面最近的那个名词保持单复数一致。
+讲：There is a bug in the code.（代码里有一个 bug。）There are two bugs in the code.（有两个。）
+讲：过去用 There was / There were，将来用 There will be。
+讲：否定 There is no ...；疑问 Is there ...?
+讲：There be 表示"存在"，和 have（拥有）不一样：I have a car（我有车），There is a car outside（外面有辆车）。
+例：There is a problem with the network. | 网络有问题。 | There is + 单数
+例：There are 50,000 tokens in the vocabulary. | 词表里有 5 万个词元。 | There are + 复数
+例：There was nobody in the office. | 办公室里没人。 | 过去用 was
+例：Is there a faster way? | 有更快的办法吗？ | 疑问句 Is there
+易错：不说 There have a bug，要说 There is a bug。
+题：There ___ three files in the folder. | are / is / have | 1 | three files 是复数，用 are。
+题：___ there any questions? | Are / Is / Do | 1 | questions 复数，疑问句用 Are there。
+题：There ___ an error yesterday. | was / were / is | 1 | 昨天，单数，用 was。
+
+## 13 | 疑问句：一般疑问句和特殊疑问句
+规则：一般疑问句把 be、助动词或情态动词提到主语前面，用 yes/no 回答；特殊疑问句用 what、where、why 等疑问词开头。
+讲：有 be：You are tired. → Are you tired?；有情态动词：You can swim. → Can you swim?
+讲：只有实义动词：借助 do/does/did：You like coffee. → Do you like coffee? He works here. → Does he work here?（借了 does，work 变回原形。）
+讲：疑问词：what 什么，where 哪里，when 什么时候，why 为什么，who 谁，which 哪个，how 怎样，how many/how much 多少。
+讲：特殊疑问句 = 疑问词 + 一般疑问句的语序：Where do you live? Why did the build fail?
+例：Is the server running? | 服务器在运行吗？ | be 提前
+例：Does this script need root? | 这个脚本需要管理员权限吗？ | 借助 does，need 用原形
+例：Why did the training stop? | 训练为什么停了？ | why + did + 原形
+例：How many GPUs do you need? | 你需要几张 GPU？ | how many + 可数名词
+易错：借了 does/did 以后，后面的动词要变回原形：Does he work（不写 Does he works），Did you see（不写 Did you saw）。
+题：___ you install the package yesterday? | Did / Do / Were | 1 | 过去的动作，借助 did。
+题：Where ___ she work? | does / do / is | 1 | 主语 she 是第三人称单数，借助 does。
+题：How ___ water do you drink a day? | much / many / long | 1 | water 不可数，用 how much。
+
+## 14 | 否定句：not、no、never、none
+规则：not 放在 be、助动词、情态动词后面；只有实义动词时借助 do/does/did + not；no 放在名词前面表示"没有任何"。
+讲：I am not busy. / I cannot swim. / I do not like it. / He does not work here. / We did not finish.
+讲：缩写：isn't、aren't、don't、doesn't、didn't、can't、won't（= will not）。
+讲：no + 名词：No such file or directory（没有这样的文件）。never 从不：I never smoke.
+讲：none of 一个都没有：None of the tests passed. nothing 什么都没有，nobody 没有人。
+例：The file does not exist. | 这个文件不存在。 | does not + 原形
+例：I didn't sleep well last night. | 我昨晚没睡好。 | didn't + 原形
+例：No module named 'torch' | 没有叫 torch 的模块 | no + 名词
+例：Nobody answered the phone. | 没人接电话。 | nobody 没有人
+易错：英语一般不双重否定：不说 I don't know nothing，说 I don't know anything 或 I know nothing。
+题：He ___ like coffee. | doesn't / don't / isn't | 1 | 主语 he，实义动词 like，用 doesn't。
+题：won't 是什么的缩写？ | will not / would not / want not | 1 | won't = will not。
+题：I don't have ___ money. | any / no / none | 1 | 已经有 don't 了，用 any，不能再用 no。
+
+## 15 | 祈使句和感叹句
+规则：祈使句用动词原形开头、省掉主语"你"，表示命令、请求、提醒；感叹句用 What 或 How 开头表示强烈感情。
+讲：祈使句：Open the door. / Run the command. / Please wait.；否定加 Don't：Don't touch it.
+讲：Let's 表示"我们一起"：Let's go.（我们走吧。）
+讲：感叹句：What + 名词：What a nice day!（多好的天！）How + 形容词或副词：How fast it is!（它多快啊！）
+例：Install the dependencies first. | 先装依赖。 | 文档里的祈使句
+例：Don't forget your keys. | 别忘了钥匙。 | Don't 否定
+例：Let's take a break. | 我们休息一下吧。 | Let's 一起
+例：What a big file! | 好大的一个文件！ | What a + 名词
+易错：祈使句动词用原形，不加 s，不加 ing：Turn off the light，不写 Turns off。
+题：___ the light when you leave. | Turn off / Turns off / Turning off | 1 | 祈使句用动词原形开头。
+题：___ beautiful the city is! | How / What / What a | 1 | 后面是形容词 beautiful，用 how。
+题：Let's ___ now. | start / starting / to start | 1 | let's 后面跟动词原形。
+
+## 16 | 主谓一致：主语单数，动词就用单数
+规则：谓语动词的形式跟着主语走：主语是第三人称单数，一般现在时的动词加 -s；主语是复数，动词用原形。
+讲：He works. / They work. / The model runs. / The models run.
+讲：中间夹着修饰语时，找真正的主语：The list of files is long.（主语是 list，不是 files。）
+讲：each、every、everyone、nobody 当单数：Everyone is here.
+讲：两个主语用 and 连起来是复数：Tom and I are friends.
+例：My brother works in a bank. | 我哥哥在银行工作。 | 单数主语，works
+例：The weights of the model are saved. | 模型的权重被保存了。 | 主语是 weights，复数
+例：Each student has a laptop. | 每个学生都有一台笔记本电脑。 | each 当单数
+例：Python and C++ are both popular. | Python 和 C++ 都很流行。 | and 连接，复数
+易错：data 在技术英语里常当不可数用：The data is ready. 也有人当复数：The data are ready. 两种都能见到。
+题：The list of errors ___ very long. | is / are / be | 1 | 真正的主语是 list，单数。
+题：Everyone ___ the answer. | knows / know / knowing | 1 | everyone 当单数，动词加 s。
+题：My father and I ___ engineers. | are / is / am | 1 | and 连接两个主语，是复数。
+
+### 第三单元 动词与时态
+
+## 17 | 动词的种类：实义、系动词、助动词、情态动词
+规则：实义动词表示动作（run、install）；系动词连接主语和表语（be、look、become）；助动词帮忙构成时态、疑问、否定（do、have、be、will）；情态动词表示能、该、必须（can、should、must）。
+讲：及物动词（vt.）后面直接跟宾语：I read a book.；不及物动词（vi.）后面不能直接跟宾语：I arrived.（要说 arrive at the station，不说 arrive the station。）
+讲：很多动词两种都能用：The program runs.（不及物）/ I run the program.（及物）。
+讲：常见系动词：be、become、get、look、seem、feel、sound、smell、taste、stay、keep。
+讲：助动词本身没意思，只帮忙：do（疑问否定）、have（完成时）、be（进行时、被动）、will（将来）。
+例：I listen to music every day. | 我每天听音乐。 | listen 不及物，要加 to
+例：The weather gets cold in June. | 六月天气变冷。 | get 是系动词，表示变得
+例：Do you have a minute? | 你有空吗？ | Do 是助动词，have 是实义动词
+例：The script has finished. | 脚本已经跑完了。 | has 是助动词，构成完成时
+易错：listen to、look at、wait for、arrive at/in 是固定搭配，介词不能丢。
+题：Wait ___ me at the door. | for / to / at | 1 | wait for = 等待某人。
+题：The food tastes ___. | good / well / goodly | 1 | taste 是系动词，后面跟形容词。
+题：下面哪个是情态动词？ | should / become / have | 1 | should 表示"应该"，是情态动词。
+
+## 18 | 一般现在时：习惯、事实、功能
+规则：说经常发生的事、普遍事实、东西的功能，用一般现在时；第三人称单数动词加 -s 或 -es。
+讲：习惯：I get up at five.（我五点起床。）事实：Water boils at 100 degrees.（水在 100 度沸腾。）
+讲：功能（文档最常用）：This function returns a list.（这个函数返回一个列表。）
+讲：加 s 的规则：大多数加 -s（works）；s、x、ch、sh、o 结尾加 -es（watches、goes）；辅音 + y 变 ies（studies）。have → has。
+讲：常和 always、usually、often、sometimes、never、every day 连用。
+例：I study English every day. | 我每天学英语。 | 习惯
+例：He usually goes to bed at ten. | 他通常十点睡觉。 | go → goes
+例：The tokenizer splits text into tokens. | 分词器把文本切成词元。 | 文档描述功能
+例：The sun rises in the east. | 太阳从东方升起。 | 普遍事实
+易错：主语是复数或 I、you 时不加 s：They work，I study。
+题：She ___ English every morning. | studies / study / studys | 1 | 第三人称单数，辅音 + y 变 ies。
+题：This option ___ the output. | controls / control / controlling | 1 | 文档描述功能，单数主语加 s。
+题：My parents ___ in China. | live / lives / living | 1 | 主语复数，用原形。
+
+## 19 | 一般过去时：过去发生的事
+规则：过去某个时间发生、已经结束的事，用一般过去时；规则动词加 -ed，不规则动词要单独记。
+讲：规则：work → worked，stop → stopped（双写 p），study → studied，like → liked。
+讲：常见不规则：go → went，see → saw，get → got，make → made，write → wrote，find → found，run → ran，buy → bought，think → thought。
+讲：be 的过去式：I/he/she/it was，you/we/they were。
+讲：常和 yesterday、last week、two days ago、in 2024 连用。
+例：I went to the market yesterday. | 我昨天去了市场。 | go → went
+例：The training stopped at step 500. | 训练在第 500 步停了。 | stop → stopped
+例：We moved to Africa in 2024. | 我们 2024 年搬到了非洲。 | 过去的时间
+例：I found the bug last night. | 我昨晚找到了那个 bug。 | find → found
+易错：疑问和否定借助 did，后面的动词变回原形：Did you go?（不写 Did you went?）
+题：I ___ a new phone last week. | bought / buyed / buy | 1 | buy 的过去式是不规则的 bought。
+题：The script ___ an error yesterday. | showed / shows / show | 1 | 昨天，用过去式。
+题：___ you finish your homework? | Did / Do / Were | 1 | 过去的事，疑问借助 did。
+
+## 20 | 一般将来时：will 和 be going to
+规则：说将来的事用 will + 原形，或 be going to + 原形；临时决定、凭看法的预测多用 will；已经打算好的、根据眼前迹象做的预测用 be going to。
+讲：will：I will call you later.（我待会给你打电话。）The script will create a folder.（脚本会新建一个文件夹。）
+讲：be going to：I am going to learn tmux tomorrow.（我打算明天学 tmux。）It is going to rain.（看样子要下雨了。）
+讲：缩写：I'll = I will，won't = will not。
+讲：时间、条件从句里用现在时表示将来：When the training finishes, I will check it.（不写 will finish。）
+例：I will be back in five minutes. | 我五分钟后回来。 | will + 原形
+例：We are going to move next month. | 我们打算下个月搬家。 | 已经计划好
+例：This command will delete all files. | 这个命令会删掉所有文件。 | 文档里的提醒
+例：If you run it now, it will fail. | 你现在运行的话，会失败。 | if 从句用现在时
+易错：will 后面接原形：will be、will go，不写 will goes、will to go。
+题：I ___ you tomorrow. | will call / will calls / will calling | 1 | will 后面接动词原形。
+题：When the download ___, unzip the file. | finishes / will finish / finished | 1 | 时间从句用一般现在时表示将来。
+题：Look at the clouds! It ___ rain. | is going to / will going to / going to | 1 | 有迹象表明，用 be going to。
+
+## 21 | 进行时：正在做
+规则：be + 动词-ing 表示某个时刻正在进行的动作；现在用 am/is/are，过去用 was/were。
+讲：现在进行时：I am studying now.（我正在学习。）The model is training.（模型正在训练。）
+讲：过去进行时：I was sleeping when you called.（你打电话时我正在睡觉。）
+讲：-ing 的变法：大多直接加（working）；不发音的 e 结尾去 e（make → making）；重读闭音节双写（run → running，stop → stopping）。
+讲：表示状态和感觉的动词一般不用进行时：know、like、want、need、understand，不说 I am knowing。
+例：I am learning English now. | 我现在正在学英语。 | am + learning
+例：The server is downloading the dataset. | 服务器正在下载数据集。 | 屏幕上常见 Downloading...
+例：What were you doing at eight last night? | 昨晚八点你在干什么？ | 过去进行时
+例：It was raining when I left. | 我离开时正在下雨。 | was raining
+易错：不能漏 be：写 I am working，不写 I working。
+题：Listen! Someone ___ at the door. | is knocking / knocks / knocked | 1 | Listen 提示此刻正在发生。
+题：run 的 -ing 形式是？ | running / runing / runnning | 1 | 重读闭音节，双写 n 再加 ing。
+题：I ___ the answer. | know / am knowing / knowing | 1 | know 表示状态，一般不用进行时。
+
+## 22 | 现在完成时：已经做完，影响到现在
+规则：have/has + 过去分词，表示过去的动作对现在有影响，或者从过去一直持续到现在。
+讲：已经做完：I have finished my homework.（作业已经做完了，现在可以玩了。）
+讲：持续到现在：I have lived here for two years.（我在这住了两年了，现在还住。）for + 一段时间，since + 起点。
+讲：经历：Have you ever used Linux?（你用过 Linux 吗？）
+讲：和一般过去时的区别：过去时只说过去那件事；完成时强调和现在的关系。有明确过去时间（yesterday、in 2024）就用过去时，不用完成时。
+例：I have already eaten. | 我已经吃过了。 | have + eaten
+例：She has worked here since 2023. | 她从 2023 年起就在这工作了。 | since + 起点
+例：The package has been installed. | 这个包已经装好了。 | 完成 + 被动
+例：Have you ever been to Beijing? | 你去过北京吗？ | 经历
+易错：不说 I have finished it yesterday，有 yesterday 就用 I finished it yesterday。
+题：I ___ this book twice. | have read / has read / have readed | 1 | 主语 I 用 have，read 的过去分词还是 read。
+题：He has lived here ___ 2020. | since / for / from | 1 | 2020 是起点，用 since。
+题：I ___ him yesterday. | saw / have seen / has seen | 1 | 有明确的过去时间 yesterday，用一般过去时。
+
+## 23 | 过去完成时和完成进行时
+规则：had + 过去分词 = 过去的过去（在过去某件事之前已经发生）；have been + doing = 从过去一直做到现在，还在做。
+讲：过去完成时：When I arrived, the train had left.（我到的时候，火车已经开走了。开走在前，到达在后。）
+讲：现在完成进行时：I have been studying for two hours.（我已经学了两个小时了，还在学。）
+讲：技术里常见：The process had been killed before I checked.（我去看之前，进程已经被杀了。）
+例：The meeting had started when I got there. | 我到的时候会议已经开始了。 | had started 在 got 之前
+例：I have been waiting for an hour. | 我已经等了一个小时了。 | 一直在等
+例：The model has been training since this morning. | 模型从今天早上就一直在训练。 | 完成进行时
+例：She had never seen snow before she went to Harbin. | 她去哈尔滨之前从没见过雪。 | 过去的过去
+易错：过去完成时一定要有一个"过去的参照点"，没有参照点就用一般过去时。
+题：When we arrived, the movie ___. | had started / has started / starts | 1 | 电影开始在我们到达之前，用过去完成时。
+题：I ___ English for three years. | have been learning / am learning / learned since | 1 | 从三年前一直学到现在，用现在完成进行时。
+题：had left 是什么时态？ | 过去完成时 / 现在完成时 / 一般过去时 | 1 | had + 过去分词 = 过去完成时。
+
+## 24 | 时态总表：一张表看清八种常用时态
+规则：英语时态 = 时间（过去、现在、将来）× 状态（一般、进行、完成、完成进行），日常和技术文章最常用的是下面八种。
+讲：一般现在：I work. 一般过去：I worked. 一般将来：I will work.
+讲：现在进行：I am working. 过去进行：I was working.
+讲：现在完成：I have worked. 过去完成：I had worked. 现在完成进行：I have been working.
+讲：看到动词，先看有没有 be + ing（进行）、have + 过去分词（完成）、will（将来），再看 be/have 是现在还是过去形式，就能认出时态。
+例：The training runs every night. | 训练每晚都跑。 | 一般现在
+例：The training ran for 3 hours. | 训练跑了 3 个小时。 | 一般过去
+例：The training is running. | 训练正在跑。 | 现在进行
+例：The training has finished. | 训练已经跑完了。 | 现在完成
+易错：一个谓语里助动词和主动词的形式要配套：is running（不写 is run），has finished（不写 has finish）。
+题：I was watching TV. 是什么时态？ | 过去进行时 / 现在进行时 / 一般过去时 | 1 | was + doing。
+题：They ___ the project by next week. | will finish / finished / have finish | 1 | by next week 表示将来，用 will finish。
+题：has been running 是什么时态？ | 现在完成进行时 / 过去完成时 / 现在进行时 | 1 | have/has + been + doing。
+
+## 25 | 被动语态：东西被怎么样了
+规则：be + 过去分词 = 被……；动作的承受者做主语，强调"东西被处理"，不关心是谁做的。时态体现在 be 上。
+讲：一般现在：The room is cleaned every day. 一般过去：The bug was fixed. 现在完成：The file has been deleted. 将来：It will be released soon.
+讲：想说"被谁"，加 by：The book was written by him.
+讲：报错常省掉 be：Permission denied = Permission is denied。File not found = The file was not found。
+讲：情态动词 + be + 过去分词：It can be done.（能做到。）It could not be found.（没能找到。）
+例：English is spoken all over the world. | 全世界都说英语。 | is spoken
+例：The process was killed by the system. | 进程被系统杀掉了。 | was killed by
+例：The checkpoint has been saved. | 检查点已经保存了。 | has been saved
+例：This problem can be fixed easily. | 这个问题很容易修好。 | can be fixed
+易错：被动语态里的动词一定是过去分词：is written（不写 is write），was made（不写 was make）。
+题：The house ___ in 1990. | was built / built / was build | 1 | 房子被建造，过去时被动 was + built。
+题：Permission denied 完整说是？ | Permission is denied. / Permission denies. / Permission is deny. | 1 | 报错省掉了 is。
+题：The results will ___ next week. | be published / published / be publish | 1 | 将来被动 will be + 过去分词。
+
+## 26 | 情态动词：能、可以、应该、必须、可能
+规则：情态动词放在动词原形前面，给句子加上"能力、许可、义务、可能性"的意思；没有人称变化，不加 s。
+讲：can 能、会（I can swim.），could 是 can 的过去式，也表示客气（Could you help me?）或"没能"（Could not connect）。
+讲：may 可以、可能（May I come in? / It may rain.），might 可能性更小。
+讲：should 应该（建议），must 必须（规定），must not 禁止，need not / don't have to 不必。
+讲：would 用于客气的请求和假设：Would you like some tea?
+例：I can read English documents now. | 我现在能读英文文档了。 | can 能力
+例：Could you send me the link? | 你能把链接发给我吗？ | could 客气请求
+例：You must not share your password. | 你不准把密码告诉别人。 | must not 禁止
+例：You don't have to come tomorrow. | 你明天不必来。 | 不必
+易错：must not 是"禁止"，不是"不必"；"不必"用 don't have to 或 needn't。
+题：You ___ smoke here. It is not allowed. | must not / don't have to / may | 1 | 不允许 = 禁止，用 must not。
+题：___ you speak more slowly, please? | Could / Must / Should | 1 | 客气地请求，用 could。
+题：He can ___ three languages. | speak / speaks / to speak | 1 | 情态动词后面接原形。
+
+### 第四单元 非谓语动词：不当谓语的动词
+
+## 27 | 不定式 to do：去做、为了做
+规则：to + 动词原形，不当谓语，可以做主语、宾语、定语、状语，常表示"目的"或"将要做的事"。
+讲：做宾语：I want to learn English.（want、hope、decide、plan、need、try、fail 后面常跟 to do。）
+讲：表目的：I got up early to study.（我早起是为了学习。）Use this flag to enable logging.
+讲：做定语：I have a lot of work to do.（我有很多工作要做。）
+讲：疑问词 + to do：I don't know how to start.（我不知道怎么开始。）
+例：I decided to learn Linux. | 我决定学 Linux。 | decide to do
+例：Failed to connect to the server. | 连接服务器失败了。 | fail to do，报错常见
+例：Click here to download the file. | 点这里下载文件。 | to 表示目的
+例：She doesn't know what to say. | 她不知道说什么。 | what to do
+易错：to 后面一定是原形：want to go，不写 want to going、want to went。
+题：I want ___ a new laptop. | to buy / buying / buy | 1 | want 后面跟 to do。
+题：He went to the shop ___ some milk. | to buy / buying / buys | 1 | 表示目的，用 to do。
+题：Tell me how ___ this machine. | to use / using / use | 1 | 疑问词 + to do。
+
+## 28 | 动名词 doing：把动作当名词用
+规则：动词加 -ing 当名词用，可以做主语、宾语；有些动词后面只能跟 doing。
+讲：做主语：Swimming is good exercise.（游泳是很好的锻炼。）Training takes three hours.
+讲：做宾语：enjoy、finish、mind、keep、avoid、suggest、practice、stop 后面跟 doing：I enjoy reading. Keep going.
+讲：介词后面的动词用 doing：I am good at cooking. Thank you for helping me. before using、after training。
+讲：stop doing（停止做某事）≠ stop to do（停下来去做另一件事）；remember doing（记得做过）≠ remember to do（记得要去做）。
+例：I enjoy learning new things. | 我喜欢学新东西。 | enjoy doing
+例：Reading English every day helps a lot. | 每天读英语很有帮助。 | 动名词做主语
+例：Back up the data before deleting it. | 删除之前先备份数据。 | 介词 before 后用 doing
+例：Remember to save the model. | 记得保存模型。 | remember to do：记得去做
+易错：介词后面一定用 doing：look forward to seeing you（这里 to 是介词），不写 to see you。
+题：I finished ___ the report. | writing / to write / write | 1 | finish 后面跟 doing。
+题：Thank you for ___ me. | helping / help / to help | 1 | 介词 for 后面用 doing。
+题：He stopped ___ when the teacher came in. | talking / to talk / talk | 1 | 停止正在做的事（说话），用 stop doing。
+
+## 29 | 分词：doing 和 done 当形容词用
+规则：现在分词 doing 表示"主动、正在"；过去分词 done 表示"被动、已完成"；它们可以放在名词前后做定语，也可以做状语。
+讲：a running process（正在运行的进程，主动），a deleted file（被删掉的文件，被动）。
+讲：放在名词后面：the file named data.txt（名叫 data.txt 的文件），the people waiting outside（在外面等的人）。
+讲：-ing 和 -ed 形容词：interesting 让人觉得有趣，interested 自己感兴趣：The book is interesting. I am interested in it.
+讲：做状语：Seeing the error, he stopped the training.（看到报错，他停了训练。）
+例：Kill the running process. | 杀掉正在运行的进程。 | running 主动、正在
+例：Restore the deleted files. | 恢复被删掉的文件。 | deleted 被动、已完成
+例：I am interested in AI. | 我对人工智能感兴趣。 | interested 自己感兴趣
+例：Files larger than 1 GB are skipped. | 大于 1 GB 的文件会被跳过。 | 形容词短语放在名词后
+易错：I am boring 是"我很无聊（让别人觉得乏味）"，I am bored 才是"我觉得无聊"。
+题：The movie was very ___. | exciting / excited / excite | 1 | 电影让人兴奋，用 -ing。
+题：Use the ___ version. | updated / updating / update | 1 | 被更新过的版本，用过去分词。
+题：Who is the man ___ to Tom? | talking / talked / talks | 1 | 正在和 Tom 说话的人，主动，用 -ing。
+
+### 第五单元 从句：句子套句子
+
+## 30 | 宾语从句：一整句话当宾语
+规则：一个完整的句子放在动词后面当宾语，用 that、if/whether 或疑问词引导，从句里用陈述句语序（主语在前）。
+讲：that（可省略）：I think (that) you are right.
+讲：if / whether = 是否：I don't know if it works.（我不知道它能不能用。）
+讲：疑问词：Tell me where the file is.（不写 where is the file。）Do you know why it failed?
+讲：主句是过去时，从句一般也跟着用过去的时态：He said that he was busy.
+例：I think that this method is better. | 我认为这个方法更好。 | that 引导
+例：Check whether the path exists. | 检查一下路径是否存在。 | whether = 是否
+例：Do you know where the logs are? | 你知道日志在哪吗？ | 陈述语序 the logs are
+例：She said that she was tired. | 她说她累了。 | 主句过去，从句也用过去
+易错：从句要用陈述语序：I don't know what his name is.（不写 what is his name。）
+题：Can you tell me where ___? | the station is / is the station / does the station | 1 | 宾语从句用陈述语序。
+题：I am not sure ___ he will come. | whether / that / what | 1 | 不确定"是否"，用 whether 或 if。
+题：He told me that he ___ a teacher. | was / is being / be | 1 | 主句过去时，从句用过去时。
+
+## 31 | 主语从句、表语从句和 it 形式主语
+规则：一整句话可以当主语或表语；主语从句太长时，常用 it 放在句首当形式主语，把真正的主语挪到后面。
+讲：主语从句：What you said is true.（你说的是真的。）
+讲：表语从句：The problem is that the disk is full.（问题是硬盘满了。）
+讲：it 形式主语：It is important that you back up the data.（备份数据很重要。）It is easy to learn Python.（it 代替 to learn Python。）
+讲：论文常见：It is shown that ...（结果表明……）It is worth noting that ...（值得注意的是……）
+例：What I need is more time. | 我需要的是更多时间。 | what 从句做主语
+例：The reason is that the GPU is too slow. | 原因是 GPU 太慢了。 | that 从句做表语
+例：It is hard to read long sentences. | 读长句子很难。 | it 代替 to read ...
+例：It is clear that the model overfits. | 很明显模型过拟合了。 | it 代替 that 从句
+易错：It is ... to do 里的 it 没有"它"的意思，只是占位，真正的主语在后面。
+题：___ he said surprised everyone. | What / That / It | 1 | "他说的话"让大家吃惊，what 引导主语从句。
+题：It is important ___ every day. | to practice / practice / practiced | 1 | it 形式主语，真正的主语是 to practice。
+题：The problem is ___ we have no data. | that / what / which | 1 | 表语从句内容完整，用 that。
+
+## 32 | 定语从句：that、which、who、whose、where
+规则：跟在名词后面、修饰这个名词的从句；关系词指代前面的名词：指人用 who，指物用 which，人和物都能用 that，所属用 whose，地点用 where，时间用 when。
+讲：the man who lives next door（住隔壁的那个人），the file which/that I deleted（我删掉的那个文件）。
+讲：关系词在从句里做宾语时可以省略：the book (that) I bought。
+讲：中文修饰放前面，英文放后面，读时要倒着翻：the model that we trained → 我们训练的模型。
+讲：逗号 + which 是补充说明，不能用 that 替换：Python, which is easy to learn, is popular.
+例：The teacher who taught me English is from Canada. | 教我英语的老师来自加拿大。 | who 指人
+例：Delete the files that are older than 30 days. | 删掉超过 30 天的文件。 | that 指物
+例：This is the city where I was born. | 这是我出生的城市。 | where 指地点
+例：I have a friend whose father is a doctor. | 我有个朋友，他爸爸是医生。 | whose 表示所属
+易错：关系词已经代替了那个名词，从句里不能再重复：the file that I deleted（不写 the file that I deleted it）。
+题：The girl ___ is singing is my sister. | who / which / whose | 1 | 指人，做主语，用 who。
+题：This is the laptop ___ I bought last year. | that / who / where | 1 | 指物，用 that 或 which。
+题：I remember the day ___ we first met. | when / where / which | 1 | 先行词是时间 the day，用 when。
+
+## 33 | 状语从句：时间、原因、条件、让步、目的、结果
+规则：一整句话当状语，说明主句发生的时间、原因、条件等，由 when、because、if、although、so that 这类连词引导。
+讲：时间：when、while、before、after、until、as soon as。原因：because、since、as。条件：if、unless（除非）。
+讲：让步：although、though、even if（即使）。目的：so that（以便）。结果：so ... that（如此……以至于）。
+讲：时间和条件从句用一般现在时表示将来：I will tell you when he arrives.（不写 will arrive。）
+讲：until：一直到……为止：Wait until the training finishes.
+例：Call me as soon as you arrive. | 你一到就给我打电话。 | as soon as 一……就
+例：Unless you save it, you will lose your work. | 除非你保存，否则会丢掉你的工作。 | unless = if not
+例：Use a smaller batch so that the model fits in memory. | 用小一点的批，让模型能放进内存。 | so that 目的
+例：The file was so large that I couldn't open it. | 文件大到我打不开。 | so ... that 结果
+易错：unless 本身带"不"：Unless you hurry, you will be late = If you don't hurry, you will be late。
+题：I will wait here ___ you come back. | until / unless / although | 1 | 一直等到你回来，用 until。
+题：___ it is late, I will finish this chapter. | Although / Because / Unless | 1 | 虽然晚了，还要学完，是让步。
+题：If it ___ tomorrow, we will stay home. | rains / will rain / rained | 1 | 条件从句用一般现在时表示将来。
+
+## 34 | 条件句与虚拟语气：如果……就……
+规则：可能发生的事用真实条件句（if + 现在时，will + 原形）；和事实相反的假设用虚拟语气：与现在相反用 if + 过去式，would + 原形；与过去相反用 if + had done，would have done。
+讲：真实条件：If it rains, I will stay home.（真可能下雨。）
+讲：与现在相反：If I were you, I would sleep earlier.（我不是你，只是假设。）虚拟里 be 一律用 were。
+讲：与过去相反：If I had saved the file, I would not have lost my work.（当时没保存，所以丢了。）
+讲：wish 也用虚拟：I wish I had more time.（但愿我有更多时间，实际上没有。）
+例：If you study every day, you will improve. | 你每天学，就会进步。 | 真实条件
+例：If I had a GPU, I would train the model myself. | 要是我有 GPU，我就自己训练模型了。 | 与现在事实相反
+例：If I had known, I would have told you. | 要是我早知道，我就告诉你了。 | 与过去事实相反
+例：I wish I could speak English fluently. | 但愿我能流利地说英语。 | wish + 虚拟
+易错：虚拟语气不看真实时间，看"和哪个时间的事实相反"：说现在的假设，动词反而用过去式。
+题：If I ___ rich, I would travel the world. | were / am / will be | 1 | 与现在事实相反，be 用 were。
+题：If you had come earlier, you ___ him. | would have met / will meet / met | 1 | 与过去事实相反，主句 would have done。
+题：If it ___ sunny tomorrow, we will go out. | is / were / will be | 1 | 真实可能发生的条件，用一般现在时。
+
+### 第六单元 特殊句式和词汇方法
+
+## 35 | 强调句：It is ... that ...
+规则：It is / was + 被强调的部分 + that + 其余部分，用来突出某个成分；去掉 It is 和 that，剩下的仍是完整的句子。
+讲：原句：I found the bug yesterday. 强调人：It was I who found the bug yesterday. 强调时间：It was yesterday that I found the bug.
+讲：强调人可以用 who 代替 that。
+讲：判断方法：去掉 It is / It was 和 that，句子还完整，就是强调句；不完整，就是 it 形式主语句。
+例：It is the data that matters most. | 最重要的是数据。 | 强调 the data
+例：It was in 2024 that I moved to Africa. | 我是 2024 年搬到非洲的。 | 强调时间
+例：It is you who should decide. | 应该做决定的是你。 | 强调人，用 who
+例：It was the learning rate that caused the problem. | 问题是学习率造成的。 | 强调原因
+易错：强调句的 be 只看原句时态：原句过去时用 It was，现在时用 It is。
+题：It was Tom ___ broke the window. | who / which / what | 1 | 强调人，用 who 或 that。
+题：It is in the morning ___ I study best. | that / when / which | 1 | 强调句固定用 that（强调时间也用 that）。
+题：It was yesterday that I met her. 去掉强调结构后原句是？ | I met her yesterday. / Yesterday was I met her. / I meet her yesterday. | 1 | 去掉 It was 和 that，剩下 I met her yesterday。
+
+## 36 | 倒装：把动词提到主语前面
+规则：为了强调或固定句型，把谓语（或助动词）放到主语前面；常见于否定词开头、only 开头、so/neither 开头、虚拟条件省略 if。
+讲：Never have I seen such a big file.（我从没见过这么大的文件。）否定词 never、rarely、not only 放句首要倒装。
+讲：Only then did I understand.（直到那时我才明白。）
+讲：So do I.（我也是。）Neither can I.（我也不能。）
+讲：省略 if 的虚拟：Had I known, I would have told you. = If I had known, ...；Should you have any questions, ... = If you should have any questions。
+例：Never have I seen such a big dataset. | 我从没见过这么大的数据集。 | never 句首倒装
+例：Only after checking the log did I find the bug. | 看了日志我才找到 bug。 | only 句首倒装
+例：— I like coffee. — So do I. | ——我喜欢咖啡。——我也是。 | So + 助动词 + 主语
+例：Should you have any questions, please contact us. | 如果有任何问题，请联系我们。 | 省略 if 的倒装
+易错：So do I（我也是）和 So I do（我确实是）意思不同，前者是倒装。
+题：— I can't swim. — ___ can I. | Neither / So / Too | 1 | 否定的"我也不"，用 Neither。
+题：Never ___ such a strange error. | have I seen / I have seen / I saw | 1 | never 放句首，助动词提前。
+题：___ I known, I would have helped you. | Had / If / Have | 1 | 省略 if 的虚拟倒装：Had I known = If I had known。
+
+## 37 | 省略：报错和标题为什么那么短
+规则：上下文已经清楚的成分可以省掉；报错、标题、标签、笔记里经常省掉主语、be 动词和冠词。
+讲：报错：Permission denied（= Permission is denied），File not found（= The file was not found），Done（= It is done）。
+讲：对话：— Are you ready? — Yes, I am.（省掉 ready。）
+讲：从句：When (you are) in doubt, ask.（拿不准时就问。）If (it is) necessary, restart.（如果需要，就重启。）
+讲：读省略句时，把省掉的 be 和主语补回去，意思就清楚了。
+例：Connection refused | 连接被拒绝 | = The connection was refused
+例：Download complete. | 下载完成。 | = The download is complete
+例：If necessary, restart the computer. | 如有必要，重启电脑。 | = If it is necessary
+例：Not now, maybe later. | 现在不行，以后吧。 | 口语省略
+易错：省略后的句子不能自己乱写在正式文章里；写邮件、文档时把句子写完整。
+题：File not found 补全是？ | The file was not found. / The file does not found. / The file not finds. | 1 | 省掉了 The 和 was。
+题：When in doubt, ask. 省略了什么？ | you are / it is / they were | 1 | 补全是 When you are in doubt。
+题：Build failed 的意思是？ | 构建失败了 / 失败的构建 / 构建失败者 | 1 | = The build failed。
+
+## 38 | 直接引语和间接引语：转述别人说的话
+规则：原话加引号是直接引语；转述时变成间接引语，要把人称、时态、时间地点词跟着改。
+讲：He said, "I am tired." → He said that he was tired.（I 变 he，am 变 was。）
+讲：时态往过去推一步：is → was，will → would，can → could，have done → had done。
+讲：时间地点词：now → then，today → that day，tomorrow → the next day，here → there。
+讲：转述问题用 if/whether 或疑问词，陈述语序：She asked, "Are you ready?" → She asked if I was ready.
+例：She said, "I will call you." | 她说："我会给你打电话。" | 直接引语
+例：She said that she would call me. | 她说她会给我打电话。 | 间接引语，will → would
+例：He asked me where I lived. | 他问我住在哪里。 | 疑问变陈述语序
+例：The teacher told us to read the manual. | 老师让我们读手册。 | 命令变 tell sb to do
+易错：转述问句用陈述语序：He asked where I lived（不写 where did I live）。
+题：He said, "I am busy." 转述为？ | He said that he was busy. / He said that I am busy. / He said that he is busy now. | 1 | 人称 I 变 he，时态 am 变 was。
+题：She asked, "Do you like tea?" 转述为？ | She asked if I liked tea. / She asked do I like tea. / She asked if did I like tea. | 1 | 一般疑问句用 if，陈述语序，时态后推。
+题：tomorrow 在间接引语里一般变成？ | the next day / yesterday / today | 1 | tomorrow → the next day。
+
+## 39 | 构词法：前缀和后缀帮你猜词
+规则：很多英语单词由"前缀 + 词根 + 后缀"组成；认得常见的前缀后缀，生词也能猜出大概意思。
+讲：表示否定的前缀：un-（unknown 未知的）、in-/im-（invalid 无效的、impossible 不可能的）、dis-（disable 禁用）、non-（non-zero 非零）。
+讲：其他前缀：re- 再（restart 重启）、pre- 预先（pretrain 预训练）、over- 过度（overfit 过拟合）、multi- 多（multi-GPU 多卡）、sub- 下、子（subfolder 子文件夹）。
+讲：后缀定词性：-tion/-ment/-ness 名词（installation、environment、darkness），-able 形容词"可以被……的"（readable 可读的），-ly 副词，-er/-or 做事的人或工具（user、tokenizer、optimizer），-ize 动词（normalize 归一化）。
+讲：遇到长词先拆：un + install + ed = 被卸载的；re + run = 再运行一次。
+例：The command is unavailable. | 这个命令不可用。 | un + available
+例：Restart the server and rerun the test. | 重启服务器，再跑一次测试。 | re- 再
+例：The model overfits the training data. | 模型对训练数据过拟合了。 | over- 过度
+例：Normalize the input first. | 先把输入归一化。 | -ize 变动词
+易错：in- 也不全是否定：input、inside 里的 in 是"进入、在里面"。要结合整个词判断。
+题：unreadable 的意思是？ | 不可读的 / 可读的 / 读者 | 1 | un 否定 + read 读 + able 可以被……的。
+题：reinstall 的意思是？ | 重新安装 / 卸载 / 预先安装 | 1 | re- 表示再一次。
+题：tokenizer 里的 -er 表示？ | 做这件事的工具 / 比较级 / 过去式 | 1 | -er 表示做事的人或工具：分词器。
+
+### 第七单元 技术英语专题
+
+## 40 | 报错信息怎么读
+规则：报错 = 出错的东西 + 省略过的被动或否定；把省掉的主语、be、冠词补回去，再找关键词。
+讲：典型结构一：东西 + 过去分词：Permission denied、Connection refused、Process killed。补 is/was：被拒绝、被杀。
+讲：典型结构二：No + 名词 / not + 形容词：No such file or directory、not a valid identifier。
+讲：典型结构三：Failed to + 动词 / Could not + 动词 / Unable to + 动词：做某事失败了。
+讲：典型结构四：类型名 + 冒号 + 说明：ValueError: invalid literal。冒号前是错误种类，冒号后是原因。
+例：Failed to load the checkpoint. | 加载检查点失败。 | failed to + 动词
+例：Unable to resolve host. | 无法解析主机名。 | unable to = 不能
+例：RuntimeError: CUDA out of memory | 运行时错误：显卡内存不够 | 冒号前种类，后原因
+例：Segmentation fault (core dumped) | 段错误（已转储核心） | 程序访问了不该访问的内存
+易错：Python 报错从下往上读：最后一行是错误本身，上面是一层层的调用路径。
+题：Unable to open file 的意思是？ | 无法打开文件 / 可以打开文件 / 打开了文件 | 1 | unable to = 不能。
+题：ModuleNotFoundError: No module named 'numpy' 冒号后在说？ | 没有叫 numpy 的模块 / numpy 没有名字 / 模块名字错了 | 1 | No module named 'numpy' = 没有叫 numpy 的模块。
+题：Python 报错最该先看哪里？ | 最后一行 / 第一行 / 中间 | 1 | 最后一行是真正的错误类型和原因。
+
+## 41 | 文档里的句子：祈使、情态、条件
+规则：文档最常用三种句子：祈使句（教你做）、情态动词句（能/应该/必须）、条件句（如果……就……）。
+讲：祈使：Run the following command. / Make sure the environment is activated.
+讲：情态：You should use a virtual environment. / The value must be positive. / This may take a while.
+讲：条件：If you see this error, upgrade pip. / Unless specified, the default is used.
+讲：常见文档用语：Note:（注意：）、Optional（可选的）、Required（必填的）、e.g.（例如）、i.e.（也就是）、etc.（等等）。
+例：Note: this feature is experimental. | 注意：这个功能是实验性的。 | Note 提醒
+例：The path must be absolute. | 路径必须是绝对路径。 | must 规定
+例：If the download fails, try again later. | 如果下载失败，稍后再试。 | 条件 + 祈使
+例：Use a small model, e.g. GPT-2. | 用一个小模型，比如 GPT-2。 | e.g. = 例如
+易错：e.g. 是"举例"，i.e. 是"也就是说、换句话说"，不要混用。
+题：e.g. 的意思是？ | 例如 / 也就是 / 等等 | 1 | e.g. = for example。
+题：Required 参数是？ | 必须填的 / 可选的 / 已经废弃的 | 1 | required = 必需的。
+题：This may take a few minutes. 的意思是？ | 这可能要几分钟 / 这必须几分钟 / 这将要几分钟 | 1 | may 表示可能。
+
+## 42 | 名词叠名词：技术词组从后往前读
+规则：几个名词排在一起，最后一个是主体，前面的都在修饰它；读的时候从后往前。
+讲：learning rate（学习的速率 → 学习率），batch size（批的大小 → 批大小）。
+讲：learning rate schedule：主体 schedule，前面 learning rate 修饰它 → 学习率调度。
+讲：放在前面做修饰的名词一般用单数：a 3-layer model（不说 3-layers），a 10-minute break。
+例：error message | 错误信息 | 主体是 message
+例：data loader | 数据加载器 | 主体是 loader
+例：model checkpoint file | 模型检查点文件 | 主体是 file
+例：a two-hour meeting | 一场两小时的会议 | 修饰用单数 hour
+易错：data loader 是"数据加载器"，不是"加载的数据"；最后一个词才是它到底是什么东西。
+题：training data size 的主体是？ | size / training / data | 1 | 最后一个词是主体：训练数据的大小。
+题：下面哪个对？ | a 7-billion-parameter model / a 7-billion-parameters model / a model 7-billion-parameters | 1 | 做修饰的名词用单数。
+题：user input 的意思是？ | 用户的输入 / 输入的用户 / 用户输入了 | 1 | 主体是 input，user 修饰它。
+
+## 43 | 论文里的固定句型
+规则：论文有一批固定说法，整句认得就能读得快：We propose、It is shown that、Compared with、In contrast、To the best of our knowledge。
+讲：提出贡献：We propose / present / introduce a new method.
+讲：说结果：Experiments show that ... / It is shown that ... / Our method achieves ...
+讲：比较：Compared with / to the baseline, ... / In contrast, ... / outperforms ...
+讲：其他：In this paper（在本文中），We leave ... for future work（……留到以后做），To the best of our knowledge（据我们所知），respectively（分别地）。
+例：In this paper, we propose a new attention mechanism. | 在本文中，我们提出一种新的注意力机制。 | In this paper + propose
+例：Compared with the baseline, our model uses 30% less memory. | 和基线相比，我们的模型少用 30% 的内存。 | Compared with
+例：The two models reach 80% and 85%, respectively. | 两个模型分别达到 80% 和 85%。 | respectively 分别
+例：We leave this for future work. | 这个留到以后的工作再做。 | 固定说法
+易错：Compared with 后面是被比较的对象，主句才是在说自己。
+题：Compared ___ previous work, our method is faster. | with / at / of | 1 | 固定搭配 compared with / to。
+题：To the best of our knowledge 的意思是？ | 据我们所知 / 尽我们最大努力 / 我们最好的知识 | 1 | 论文固定说法。
+题：A and B reach 70% and 75%, respectively. 意思是？ | A 达到 70%，B 达到 75% / A 和 B 都达到 75% / A 和 B 一共 145% | 1 | respectively = 分别地，按顺序对应。
